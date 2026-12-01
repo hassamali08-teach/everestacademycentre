@@ -88,6 +88,7 @@ function studentData(f: FormData) {
     rollNumber: text(f, "rollNumber"),
     fatherName: text(f, "fatherName"),
     fatherPhone: text(f, "fatherPhone"),
+    parentEmail: text(f, "parentEmail")?.toLowerCase() ?? null,
     motherName: text(f, "motherName"),
     motherPhone: text(f, "motherPhone"),
     previousSchool: text(f, "previousSchool"),
@@ -102,6 +103,8 @@ export async function saveStudent(_: FormState, f: FormData): Promise<FormState>
     const data = studentData(f);
     const parsed = studentSchema.safeParse(data);
     if (!parsed.success) return fail(parsed.error.issues[0].message);
+    if (data.parentEmail && !z.string().email().safeParse(data.parentEmail).success) return fail("Enter a valid parent email, or leave it empty.");
+    if (data.parentEmail && data.parentEmail === data.email) return fail("The parent email must be different from the student\u2019s own email.");
     const sectionId = num(f, "sectionId");
     if (sectionId && !(await db.section.count({ where: { id: sectionId, schoolClass: { schoolId } } }))) return fail("Pick a class section from this school.");
     const subjectIds = f.getAll("subjectIds").map(Number).filter(Boolean);

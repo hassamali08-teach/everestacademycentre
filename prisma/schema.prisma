@@ -248,6 +248,8 @@ model Student {
   motherName       String?
   motherPhone      String?
   motherOccupation String?
+  // Email of a parent or guardian. Used to create and link the parent login.
+  parentEmail      String?
   previousSchool   String?
   previousClass    String?
   heardFrom        String?

@@ -7,7 +7,7 @@ const STAFF_NAV: (NavItem & { permission?: string; adminOnly?: boolean; teaching
   { href: "/portal/admissions", label: "Admissions", icon: "ClipboardCheck", group: "Students", permission: "manage_admissions" },
   { href: "/portal/students", label: "Students", icon: "GraduationCap", group: "Students", permission: "view_students" },
   { href: "/portal/attendance", label: "Attendance", icon: "CalendarCheck", group: "Students", permission: "view_attendance" },
-  { href: "/portal/student-logins", label: "Student logins", icon: "KeyRound", group: "Students", adminOnly: true },
+  { href: "/portal/student-logins", label: "Student & parent logins", icon: "KeyRound", group: "Students", adminOnly: true },
   { href: "/portal/promote", label: "Promote & transfer", icon: "ArrowUpRight", group: "Students", permission: "manage_promote" },
   { href: "/portal/classes", label: "Classes & subjects", icon: "Library", group: "Academic", permission: "view_subjects" },
   { href: "/portal/timetable", label: "Timetable", icon: "CalendarClock", group: "Academic", permission: "view_timetable" },

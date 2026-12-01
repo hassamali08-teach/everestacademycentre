@@ -26,6 +26,12 @@ async function throttled(kind: string, max: number) {
   return false;
 }
 
+/** Optional parent email from a public form: kept only when it is valid and not the student's own address. */
+const parentEmailOf = (f: FormData, studentEmail: string) => {
+  const v = String(f.get("parentEmail") ?? "").trim().toLowerCase().slice(0, 160);
+  return v && v !== studentEmail && z.string().email().safeParse(v).success ? v : null;
+};
+
 const t = (f: FormData, k: string, max = 300) => {
   const v = String(f.get(k) ?? "").trim().slice(0, max);
   return v ? v : null;
@@ -99,6 +105,7 @@ export async function submitApplication(_: FormState, f: FormData): Promise<Form
       previousClass: t(f, "previousClass", 80),
       fatherName: t(f, "parentName", 120),
       fatherPhone: t(f, "parentPhone", 40),
+      parentEmail: parentEmailOf(f, email),
       heardFrom: t(f, "heardFrom", 60),
       subjects: { create: subjectIds.map((subjectId) => ({ subjectId })) },
       documents: { create: documents },
@@ -135,6 +142,7 @@ export async function orderCourse(_: FormState, f: FormData): Promise<FormState>
       email,
       phone: t(f, "phone", 40),
       fatherName: t(f, "parentName", 120),
+      parentEmail: parentEmailOf(f, email),
       studentType: "Course order",
       note: `Ordered ${course.code} ${course.title} on the website.`,
       subjects: subject ? { create: { subjectId: subject.id } } : undefined,

@@ -24,6 +24,7 @@ export type StudentValues = {
   fatherPhone?: string | null;
   motherName?: string | null;
   motherPhone?: string | null;
+  parentEmail?: string | null;
   previousSchool?: string | null;
   note?: string | null;
   classId?: number | null;
@@ -140,6 +141,7 @@ export function StudentForm({ action, classes, values = {} }: { action: FormActi
           {input("fatherName", "Father / guardian name")}
           {input("fatherPhone", "Father / guardian phone", "tel")}
           <span className="hidden lg:block" />
+          {input("parentEmail", "Parent / guardian email", "email")}
           {input("motherName", "Mother / guardian name")}
           {input("motherPhone", "Mother / guardian phone", "tel")}
         </>,

@@ -73,6 +73,7 @@ export default async function StudentPage({ params }: PageProps<"/portal/student
                 rollNumber: s.rollNumber,
                 fatherName: s.fatherName,
                 fatherPhone: s.fatherPhone,
+                parentEmail: s.parentEmail,
                 motherName: s.motherName,
                 motherPhone: s.motherPhone,
                 previousSchool: s.previousSchool,

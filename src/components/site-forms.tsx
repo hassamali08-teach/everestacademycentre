@@ -176,6 +176,11 @@ export function ApplicationForm({ action, classes }: { action: FormAction; class
           {input("parentName", "Parent / guardian name")}
           {input("parentPhone", "Parent / guardian phone", "tel")}
           <label className="sm:col-span-2">
+            <span className={label}>Parent / guardian email</span>
+            <input name="parentEmail" type="email" autoComplete="off" className={field} />
+            <span className="mt-1.5 block text-xs text-muted">Used to give the parent their own portal login. Leave empty for adult students.</span>
+          </label>
+          <label className="sm:col-span-2">
             <span className={label}>How did you hear about us?</span>
             <select name="heardFrom" className={field} defaultValue="">
               <option value="">Select one</option>
@@ -219,6 +224,10 @@ export function CourseOrderForm({ action, slug, code, price }: { action: FormAct
       <label>
         <span className={label}>Parent or guardian (if under 18)</span>
         <input name="parentName" className={field} />
+      </label>
+      <label className="sm:col-span-2">
+        <span className={label}>Parent or guardian email (if under 18)</span>
+        <input name="parentEmail" type="email" autoComplete="off" className={field} />
       </label>
       <label className="flex items-start gap-3 text-sm text-ink/85 sm:col-span-2">
         <input type="checkbox" name="agree" required className="mt-0.5 size-4 accent-navy-900" />

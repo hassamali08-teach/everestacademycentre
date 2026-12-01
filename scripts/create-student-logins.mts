@@ -1,23 +1,30 @@
 /**
- * Creates portal logins for students in bulk, for every school. Same rules as the portal screen
- * (Students → Student logins): one login per email, no password set, shared emails skipped.
+ * Creates portal logins in bulk, for every school. Same rules as the portal screen
+ * (Students → Student & parent logins): one login per email, no password set, problem emails skipped.
  * Safe to run more than once.
  *
- *   node --env-file=.env --import tsx scripts/create-student-logins.mts            (shows what would happen)
- *   node --env-file=.env --import tsx scripts/create-student-logins.mts --apply    (creates the logins)
- *   add --all to include inactive and graduated students
+ *   node --env-file=.env --conditions=react-server --import tsx scripts/create-student-logins.mts   (shows what would happen)
+ *   add --apply     to create the logins
+ *   add --parents   to work on parent logins instead of student logins
+ *   add --all       to include inactive and graduated students
  */
 import { db } from "../src/lib/db";
-import { createStudentLogins, studentLoginPlan } from "../src/lib/student-logins";
+import { createParentLogins, createStudentLogins, parentLoginPlan, studentLoginPlan } from "../src/lib/student-logins";
 
 const apply = process.argv.includes("--apply");
 const all = process.argv.includes("--all");
+const parents = process.argv.includes("--parents");
 
 for (const school of await db.school.findMany({ orderBy: { id: "asc" } })) {
-  const plan = await studentLoginPlan(school.id, all);
-  console.log(`${school.name}: ${plan.withLogin} with a login, ${plan.ready.length} ready, ${plan.skipped.length} skipped (shared or taken email), ${plan.noEmail.length} without a valid email`);
+  if (parents) {
+    const plan = await parentLoginPlan(school.id, all);
+    console.log(`${school.name}: ${plan.withLogin} parents with a login, ${plan.ready.length} ready, ${plan.skipped.length} skipped, ${plan.missing} students without a parent email`);
+  } else {
+    const plan = await studentLoginPlan(school.id, all);
+    console.log(`${school.name}: ${plan.withLogin} with a login, ${plan.ready.length} ready, ${plan.skipped.length} skipped (shared or taken email), ${plan.noEmail.length} without a valid email`);
+  }
   if (apply) {
-    const r = await createStudentLogins(school.id, all);
+    const r = parents ? await createParentLogins(school.id, all) : await createStudentLogins(school.id, all);
     console.log(`  created ${r.created}, linked ${r.linked} to existing accounts`);
   }
 }
