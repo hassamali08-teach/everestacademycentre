@@ -1,0 +1,7 @@
+# Keep Unix line endings everywhere: the deploy uploads the working tree to a Linux server,
+# and shell scripts with Windows line endings do not run there.
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.mp4 binary
+*.webm binary
