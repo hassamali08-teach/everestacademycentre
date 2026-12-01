@@ -7,6 +7,9 @@ import { Submit } from "@/components/portal/submit";
 const field = "w-full rounded-2xl border border-line bg-white px-4 py-3 text-[0.95rem] outline-none transition placeholder:text-muted/60 focus:border-sky-500 focus:ring-4 focus:ring-sky-100";
 const label = "mb-1.5 block text-sm font-semibold text-navy-900";
 
+const fileField = "w-full rounded-2xl border border-dashed border-line bg-ice/50 px-3 py-2.5 text-sm text-ink/80 file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-navy-900 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:border-sky-500";
+const docTypes = ".pdf,.png,.jpg,.jpeg,.webp";
+
 // Hidden field that real visitors never fill in; bots usually do.
 const Honeypot = () => <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute left-[-9999px] h-0 w-0 opacity-0" />;
 
@@ -151,8 +154,24 @@ export function ApplicationForm({ action, classes }: { action: FormAction; class
       )}
 
       {section(
-        "Parent or guardian",
+        "Documents (optional)",
         3,
+        <>
+          <p className="text-sm leading-relaxed text-muted sm:col-span-2">You can attach these now or send them to the admissions office later. Files are stored privately and only our admissions staff can open them. PDF, JPG or PNG, up to 6 MB each.</p>
+          <label>
+            <span className={label}>Photo ID or passport</span>
+            <input name="idDocument" type="file" accept={docTypes} className={fileField} />
+          </label>
+          <label>
+            <span className={label}>Latest transcript or report card</span>
+            <input name="transcript" type="file" accept={docTypes} className={fileField} />
+          </label>
+        </>,
+      )}
+
+      {section(
+        "Parent or guardian",
+        4,
         <>
           {input("parentName", "Parent / guardian name")}
           {input("parentPhone", "Parent / guardian phone", "tel")}
@@ -174,7 +193,42 @@ export function ApplicationForm({ action, classes }: { action: FormAction; class
 
       <div className="flex flex-wrap items-center gap-4">
         <Submit className="btn-gold shine !px-9 !py-4 !text-base">Submit application</Submit>
-        <p className="text-sm text-muted">Identity documents and transcripts are collected securely by the admissions office after this step.</p>
+        <p className="text-sm text-muted">Uploading documents can take a moment on a slow connection.</p>
+      </div>
+    </ActionForm>
+  );
+}
+
+export function CourseOrderForm({ action, slug, code, price }: { action: FormAction; slug: string; code: string; price: string }) {
+  return (
+    <ActionForm action={action} className="relative grid gap-4 sm:grid-cols-2">
+      <Honeypot />
+      <input type="hidden" name="course" value={slug} />
+      <label>
+        <span className={label}>Student’s legal name *</span>
+        <input name="name" required autoComplete="name" className={field} />
+      </label>
+      <label>
+        <span className={label}>Email *</span>
+        <input name="email" type="email" required autoComplete="email" className={field} />
+      </label>
+      <label>
+        <span className={label}>Phone</span>
+        <input name="phone" type="tel" autoComplete="tel" className={field} />
+      </label>
+      <label>
+        <span className={label}>Parent or guardian (if under 18)</span>
+        <input name="parentName" className={field} />
+      </label>
+      <label className="flex items-start gap-3 text-sm text-ink/85 sm:col-span-2">
+        <input type="checkbox" name="agree" required className="mt-0.5 size-4 accent-navy-900" />
+        I confirm the information is correct and agree that the school may contact me about this order.
+      </label>
+      <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
+        <Submit className="btn-gold shine !px-8 !py-3.5">
+          Continue to payment, {price}
+        </Submit>
+        <p className="text-sm text-muted">You pay for {code} on the next page.</p>
       </div>
     </ActionForm>
   );

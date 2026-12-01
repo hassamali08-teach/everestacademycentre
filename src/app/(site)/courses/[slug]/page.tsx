@@ -5,8 +5,10 @@ import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen, ChevronRight, Clock, FileCheck2, GraduationCap, Layers, ListChecks, MessageSquareText, Monitor, PlayCircle } from "lucide-react";
 import { Chip, ToastChip } from "@/components/illustrations";
 import { Reveal } from "@/components/reveal";
+import { CourseOrderForm } from "@/components/site-forms";
 import { CourseCard, FeatureCards, SectionHead } from "@/components/ui";
 import { courses, getCourse, money } from "@/lib/courses";
+import { orderCourse } from "../../actions";
 
 export function generateStaticParams() {
   return courses.map((c) => ({ slug: c.slug }));
@@ -76,9 +78,9 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
             </Reveal>
             <Reveal delay={0.24}>
               <div className="mt-8 flex flex-wrap items-center gap-5">
-                <Link href="/register" className="btn-primary !px-7 !py-3.5">
-                  Register for {c.code} <ArrowRight className="size-4" />
-                </Link>
+                <a href="#enrol" className="btn-primary !px-7 !py-3.5">
+                  Enrol in {c.code} <ArrowRight className="size-4" />
+                </a>
                 <p className="leading-tight">
                   <span className="block text-3xl font-semibold tracking-tight text-navy-900">{money(c.price)}</span>
                   <span className="text-sm text-muted">CAD per credit</span>
@@ -136,15 +138,41 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
               ))}
             </dl>
             <div className="p-4 pt-2">
-              <Link href="/register" className="btn-primary w-full">
-                Register for {c.code} <ArrowRight className="size-4" />
-              </Link>
+              <a href="#enrol" className="btn-primary w-full">
+                Enrol and pay online <ArrowRight className="size-4" />
+              </a>
               <Link href="/contact" className="mt-3 block text-center text-sm font-medium text-sky-600 hover:underline">
                 Ask a question about this course
               </Link>
             </div>
           </aside>
         </Reveal>
+      </section>
+
+      <section id="enrol" className="scroll-mt-28 bg-sand py-20">
+        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+          <div>
+            <SectionHead eyebrow="Enrol online" title={`Buy ${c.code}`} accent="in two minutes." />
+            <ol className="mt-7 space-y-4 text-[0.98rem] text-ink/85">
+              {["Tell us who the student is.", "Pay the tuition online by card or PayPal. You also get the invoice by email.", "Our admissions office confirms your place and emails your course access."].map((step, i) => (
+                <li key={step} className="flex gap-3.5">
+                  <span className="num grid size-8 shrink-0 place-items-center rounded-full bg-navy-900 text-sm text-gold-400">{i + 1}</span>
+                  <span className="pt-1">{step}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-7 text-sm text-muted">
+              Taking several courses or a full-time program?{" "}
+              <Link href="/register" className="font-semibold text-sky-600 hover:underline">
+                Use the full application form
+              </Link>
+              .
+            </p>
+          </div>
+          <div className="rounded-3xl border border-line bg-white p-6 shadow-chip sm:p-9">
+            <CourseOrderForm action={orderCourse} slug={c.slug} code={c.code} price={`${money(c.price)} CAD`} />
+          </div>
+        </div>
       </section>
 
       {related.length > 0 && (

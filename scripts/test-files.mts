@@ -33,7 +33,7 @@ if (process.argv.includes("--clean")) {
   check("a 16 MB file is refused", await rejects(() => saveUpload(new File([new Uint8Array(16 * 1024 * 1024)], "big.pdf"), "materials")));
   check("a path outside the upload folder cannot be read", await rejects(() => readStored("../.env")));
 
-  const student = await db.student.findFirstOrThrow({ where: { name: "Demo Student" }, include: { subjects: true } });
+  const student = await db.student.findFirstOrThrow({ where: { name: { in: ["Demo Student", "Dev Student"] } }, include: { subjects: true } });
   const taken = student.subjects[0].subjectId;
   const other = await db.subject.findFirstOrThrow({ where: { schoolClass: { schoolId: student.schoolId }, id: { notIn: student.subjects.map((s) => s.subjectId) } } });
   const second = await saveUpload(new File(["not for the demo student"], "other.txt"), "materials");

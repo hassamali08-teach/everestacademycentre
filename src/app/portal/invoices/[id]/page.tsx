@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Printer } from "lucide-react";
 import { ActionForm } from "@/components/portal/form";
 import { Badge, Card, Empty, PageTitle, fmtDate, fmtMoney } from "@/components/portal/kit";
 import { Submit } from "@/components/portal/submit";
@@ -32,6 +32,9 @@ export default async function InvoicePage({ params }: PageProps<"/portal/invoice
       </Link>
       <PageTitle title={`Invoice ${inv.number}`} sub={inv.label}>
         <Badge value={inv.status} />
+        <a href={`/print/invoice/${inv.id}`} className="p-btn-ghost">
+          <Printer className="size-4" /> Print invoice
+        </a>
         {open && paid === 0 && can(user, "delete_invoices") && (
           <form action={cancelInvoice}>
             <input type="hidden" name="id" value={inv.id} />
@@ -76,6 +79,7 @@ export default async function InvoicePage({ params }: PageProps<"/portal/invoice
                       <th>Method</th>
                       <th>Reference</th>
                       <th>Amount</th>
+                      <th />
                     </tr>
                   </thead>
                   <tbody>
@@ -86,6 +90,11 @@ export default async function InvoicePage({ params }: PageProps<"/portal/invoice
                         <td>{p.method}</td>
                         <td>{p.transactionId ?? "—"}</td>
                         <td className="font-semibold">{fmtMoney(p.amount)}</td>
+                        <td className="text-right">
+                          <a href={`/print/receipt/${p.id}`} className="text-xs font-semibold text-sky-600 hover:underline">
+                            Print receipt
+                          </a>
+                        </td>
                       </tr>
                     ))}
                   </tbody>

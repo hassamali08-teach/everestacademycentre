@@ -1,9 +1,15 @@
 "use server";
 
 import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 import type { FormState } from "@/components/portal/form";
 import { db } from "@/lib/db";
+import { getCourse } from "@/lib/courses";
+import { DOC_LIMITS, removeStored, saveUpload, type StoredFile } from "@/lib/files";
+import { notifyApplicationReceived, notifyCourseOrder, notifyInquiryReceived } from "@/lib/notify";
+import { nextNumber } from "@/lib/numbers";
+import { ensurePayToken } from "@/lib/payments";
 
 const hits = new Map<string, { n: number; until: number }>();
 
@@ -37,7 +43,8 @@ export async function submitInquiry(_: FormState, f: FormData): Promise<FormStat
   if (!ok.success) return { message: "Please enter your name, a valid email and a message of at least 10 characters." };
   if (await throttled("inquiry", 5)) return { message: "You have sent several messages already. Please try again later or call us." };
   const school = await websiteSchool();
-  await db.inquiry.create({ data: { ...data, schoolId: school.id } });
+  const inquiry = await db.inquiry.create({ data: { ...data, schoolId: school.id } });
+  notifyInquiryReceived(inquiry.id);
   return { ok: true, message: "Thank you. Your message has reached our office and we will reply within 1–2 business days." };
 }
 
@@ -58,7 +65,19 @@ export async function submitApplication(_: FormState, f: FormData): Promise<Form
   const allowed = new Set(section.schoolClass.subjects.map((s) => s.id));
   const subjectIds = [...new Set(f.getAll("subjectIds").map(Number))].filter((id) => allowed.has(id)).slice(0, 12);
 
-  await db.student.create({
+  // Documents are optional here. They are stored privately and only the admissions office can open them.
+  const documents: (StoredFile & { kind: string })[] = [];
+  try {
+    for (const [field, kind] of [["idDocument", "ID document"], ["transcript", "Transcript"]] as const) {
+      const saved = await saveUpload(f.get(field), "documents", DOC_LIMITS);
+      if (saved) documents.push({ ...saved, kind });
+    }
+  } catch (e) {
+    for (const d of documents) await removeStored(d.storedPath);
+    return { message: e instanceof Error ? e.message : "A document could not be uploaded. Please try again." };
+  }
+
+  const created = await db.student.create({
     data: {
       schoolId: school.id,
       sessionId: session.id,
@@ -82,7 +101,49 @@ export async function submitApplication(_: FormState, f: FormData): Promise<Form
       fatherPhone: t(f, "parentPhone", 40),
       heardFrom: t(f, "heardFrom", 60),
       subjects: { create: subjectIds.map((subjectId) => ({ subjectId })) },
+      documents: { create: documents },
     },
   });
-  return { ok: true, message: "Thank you. Your application has been received. Our admissions office will review it and email you the next steps." };
+  notifyApplicationReceived(created.id);
+  return { ok: true, message: `Thank you. Your application${documents.length ? ` and ${documents.length === 1 ? "document" : "documents"}` : ""} has been received. Our admissions office will review it and email you the next steps.` };
+}
+
+/** Buying one course from its page: creates a waiting student record and an invoice, then opens the pay page. */
+export async function orderCourse(_: FormState, f: FormData): Promise<FormState> {
+  if (f.get("website")) return { ok: true, message: "Thank you. Your order has been received." };
+  const course = getCourse(String(f.get("course") ?? ""));
+  if (!course) return { message: "That course could not be found. Please reload the page." };
+  const name = t(f, "name", 120);
+  const email = t(f, "email", 160)?.toLowerCase();
+  if (!name || name.length < 2 || !email || !z.string().email().safeParse(email).success) return { message: "Please enter the student\u2019s legal name and a valid email." };
+  if (f.get("agree") !== "on") return { message: "Please confirm that the information is correct." };
+  if (await throttled("order", 5)) return { message: "You have placed several orders already. Please contact the school office." };
+
+  const school = await websiteSchool();
+  const session = (await db.academicSession.findFirst({ where: { isCurrent: true } })) ?? (await db.academicSession.findFirstOrThrow({ orderBy: { startDate: "desc" } }));
+  // The same course code can exist once per session; prefer the current one.
+  const subjects = await db.subject.findMany({ where: { code: course.code, schoolClass: { schoolId: school.id } }, orderBy: { id: "desc" } });
+  const subject = subjects.find((s) => s.sessionId === session.id) ?? subjects[0];
+
+  const student = await db.student.create({
+    data: {
+      schoolId: school.id,
+      sessionId: session.id,
+      status: "PENDING",
+      appliedOnline: true,
+      name,
+      email,
+      phone: t(f, "phone", 40),
+      fatherName: t(f, "parentName", 120),
+      studentType: "Course order",
+      note: `Ordered ${course.code} ${course.title} on the website.`,
+      subjects: subject ? { create: { subjectId: subject.id } } : undefined,
+    },
+  });
+  const invoice = await db.invoice.create({
+    data: { studentId: student.id, label: `${course.code} ${course.title}`, description: `${course.grade}, 1 credit. Ordered on the website.`, amount: course.price, dateIssued: new Date(), number: await nextNumber(school.id, "lastInvoiceNo") },
+  });
+  const token = await ensurePayToken(invoice.id);
+  notifyCourseOrder(invoice.id);
+  redirect(`/pay/${token}`);
 }

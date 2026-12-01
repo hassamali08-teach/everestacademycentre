@@ -29,7 +29,10 @@ const nextConfig: NextConfig = {
       { source: "/wp-admin/:rest*", destination: "/login", permanent: false },
       { source: "/wp-admin", destination: "/login", permanent: false },
       { source: "/wp-login.php", destination: "/login", permanent: false },
-      { source: "/blog", destination: "/", permanent: false },
+      // The three articles of the old blog lived at the top level.
+      { source: "/unlocking-the-power-of-critical-thinking-in-education", destination: "/blog/unlocking-the-power-of-critical-thinking-in-education", permanent: true },
+      { source: "/the-role-of-curiosity-in-academic-success", destination: "/blog/the-role-of-curiosity-in-academic-success", permanent: true },
+      { source: "/building-a-strong-study-routine-for-better-results", destination: "/blog/building-a-strong-study-routine-for-better-results", permanent: true },
       { source: "/admission", destination: "/admissions", permanent: true },
       { source: "/school-site", destination: "/our-school", permanent: true },
     ];

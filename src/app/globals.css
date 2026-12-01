@@ -263,3 +263,16 @@ body {
     transform: rotate(360deg);
   }
 }
+
+/* Printable documents (/print/...): A4 pages, landscape for certificates. */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+@page landscape {
+  size: A4 landscape;
+  margin: 8mm;
+}
+.page-landscape {
+  page: landscape;
+}

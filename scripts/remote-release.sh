@@ -8,6 +8,8 @@ ln -sfn "$APP/shared/.env" .env
 npm ci --no-audit --no-fund >/dev/null
 npx prisma generate >/dev/null
 npx prisma migrate deploy | tail -2
+# Content that must exist before the pages are built (safe to repeat).
+node --env-file=.env --import tsx scripts/seed-blog.mts | tail -1
 npm run build | tail -4
 command -v pm2 >/dev/null || npm i -g pm2 >/dev/null
 ln -sfn "$APP/releases/$REL" "$APP/current"

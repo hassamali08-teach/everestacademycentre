@@ -41,5 +41,6 @@ export const nav = [
       { label: "ESL", href: "/courses?grade=esl" },
     ],
   },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;

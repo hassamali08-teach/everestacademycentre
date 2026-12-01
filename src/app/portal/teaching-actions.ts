@@ -6,6 +6,7 @@ import type { FormState } from "@/components/portal/form";
 import { audit, requireStaff, requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { removeStored, saveUpload } from "@/lib/files";
+import { notifyHomeworkMarked, notifyHomeworkSet } from "@/lib/notify";
 import { myStudents, workContext } from "@/lib/school";
 import { canEditTeaching, canManageSubject } from "@/lib/teaching";
 
@@ -65,6 +66,7 @@ export async function saveHomework(_: FormState, f: FormData): Promise<FormState
     }
     const created = await db.homework.create({ data: { ...data, subjectId: subjectId!, createdById: user.id } });
     await audit(user, "create", "Homework", created.id, title);
+    notifyHomeworkSet(created.id);
     redirect(`/portal/homework/${created.id}`);
   });
 }
@@ -91,6 +93,7 @@ export async function reviewSubmission(_: FormState, f: FormData): Promise<FormS
     if (!mark && !feedback) return fail("Enter a mark or some feedback.");
     await db.homeworkSubmission.update({ where: { id: sub.id }, data: { mark, feedback, reviewedAt: new Date() } });
     await audit(user, "review", "HomeworkSubmission", sub.id);
+    if (!sub.reviewedAt) notifyHomeworkMarked(sub.id); // email once, not on every later edit
     revalidatePath(`/portal/homework/${sub.homeworkId}`);
     return done("Feedback saved. The student can see it now.");
   });

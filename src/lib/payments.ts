@@ -3,6 +3,7 @@ import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { headers } from "next/headers";
 import { db } from "./db";
 import { nextNumber } from "./numbers";
+import { notifyPaymentReceived } from "./notify";
 import { decrypt } from "./secrets";
 
 /**
@@ -101,7 +102,7 @@ export async function recordGatewayPayment(input: { invoiceId: number; amount: n
   const dueBefore = amountDue(inv);
   const receiptNumber = await nextNumber(inv.student.schoolId, "lastReceiptNo");
   try {
-    await db.$transaction([
+    const [payment] = await db.$transaction([
       db.payment.create({
         data: {
           invoiceId: inv.id,
@@ -117,6 +118,7 @@ export async function recordGatewayPayment(input: { invoiceId: number; amount: n
       db.invoice.update({ where: { id: inv.id }, data: { status: input.amount >= dueBefore - 0.001 ? "PAID" : "PARTIAL" } }),
       db.auditLog.create({ data: { action: "online-payment", entity: "Invoice", entityId: String(inv.id), detail: `${input.method} ${input.amount.toFixed(2)} ${input.gatewayRef}` } }),
     ]);
+    notifyPaymentReceived(payment.id);
   } catch (e) {
     // A unique-constraint error means the other confirmation path recorded it a moment earlier.
     if (e && typeof e === "object" && "code" in e && (e as { code: string }).code === "P2002") return "already-recorded" as const;

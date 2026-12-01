@@ -4,7 +4,7 @@ import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/lib/site";
 
 const cols = [
-  { title: "School", links: [["Our School", "/our-school"], ["Faculty & Staff", "/faculty-and-staff"], ["Alumni", "/alumni"], ["Contact", "/contact"]] },
+  { title: "School", links: [["Our School", "/our-school"], ["Faculty & Staff", "/faculty-and-staff"], ["Alumni", "/alumni"], ["Blog", "/blog"], ["Contact", "/contact"]] },
   { title: "Admissions", links: [["How it works", "/admissions"], ["Enrollment options", "/enrollment-options"], ["Register", "/register"], ["Portal login", "/login"], ["FAQ", "/faq"]] },
   { title: "Courses", links: [["Grade 9", "/courses?grade=9"], ["Grade 10", "/courses?grade=10"], ["Grade 11", "/courses?grade=11"], ["Grade 12", "/courses?grade=12"], ["ESL", "/courses?grade=esl"]] },
 ];

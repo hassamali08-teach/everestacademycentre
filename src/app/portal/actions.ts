@@ -8,6 +8,7 @@ import type { FormState } from "@/components/portal/form";
 import { audit, can, isStaff, requireAdmin, requireStaff, requireUser, setActiveSchool, type CurrentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { hashPassword } from "@/lib/passwords";
+import { notifyInvoiceIssued, notifyPaymentReceived } from "@/lib/notify";
 import { ensurePayToken } from "@/lib/payments";
 import { myStudents, nextNumber, setTerm, workContext } from "@/lib/school";
 
@@ -322,6 +323,9 @@ export async function createInvoice(_: FormState, f: FormData): Promise<FormStat
       data: { studentId, label, description: text(f, "description"), amount, discount, dateIssued: new Date(), dueDate: day(f, "dueDate"), number: await nextNumber(schoolId, "lastInvoiceNo") },
     });
     await audit(user, "create", "Invoice", invoice.id, `${label} ${amount}`);
+    // Give the invoice its pay link straight away so the email can carry it.
+    await ensurePayToken(invoice.id);
+    notifyInvoiceIssued(invoice.id);
     redirect(`/portal/invoices/${invoice.id}`);
   });
 }
@@ -337,13 +341,14 @@ export async function recordPayment(_: FormState, f: FormData): Promise<FormStat
     const due = Number(invoice.amount) - Number(invoice.discount) - invoice.payments.reduce((t, p) => t + Number(p.amount), 0);
     if (!(amount > 0)) return fail("Enter the amount received.");
     if (amount > due + 0.001) return fail(`Only ${due.toFixed(2)} is still due on this invoice.`);
-    await db.$transaction([
+    const [payment] = await db.$transaction([
       db.payment.create({
         data: { invoiceId: invoice.id, studentId: invoice.studentId, amount, method: text(f, "method") ?? "Cash", transactionId: text(f, "transactionId"), note: text(f, "note"), receiptNumber: await nextNumber(schoolId, "lastReceiptNo") },
       }),
       db.invoice.update({ where: { id: invoice.id }, data: { status: amount >= due - 0.001 ? "PAID" : "PARTIAL" } }),
     ]);
     await audit(user, "payment", "Invoice", invoice.id, String(amount));
+    notifyPaymentReceived(payment.id);
     revalidatePath(`/portal/invoices/${invoice.id}`);
     return done("Payment recorded.");
   });

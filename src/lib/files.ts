@@ -34,12 +34,18 @@ export const ACCEPT_LABEL = "PDF, Word, PowerPoint, Excel, text or image";
 export type StoredFile = { fileName: string; storedPath: string; mimeType: string; size: number };
 
 /** Saves an uploaded file. Returns null when no file was chosen; throws a readable message when it is not allowed. */
-export async function saveUpload(input: FormDataEntryValue | null, folder: "homework" | "submissions" | "materials"): Promise<StoredFile | null> {
+/** Identity documents and transcripts: scans and photos only, and smaller, because two travel in one form. */
+export const DOC_TYPES = ["pdf", "png", "jpg", "jpeg", "webp"];
+export const DOC_ACCEPT = DOC_TYPES.map((e) => `.${e}`).join(",");
+export const DOC_MAX_BYTES = 6 * 1024 * 1024;
+export const DOC_LIMITS = { maxBytes: DOC_MAX_BYTES, maxLabel: "6 MB", types: DOC_TYPES, typesLabel: "PDF, JPG, PNG or WebP" };
+
+export async function saveUpload(input: FormDataEntryValue | null, folder: "homework" | "submissions" | "materials" | "documents" | "blog", limits?: { maxBytes: number; maxLabel: string; types: string[]; typesLabel: string }): Promise<StoredFile | null> {
   if (!(input instanceof File) || input.size === 0) return null;
-  if (input.size > MAX_UPLOAD_BYTES) throw new Error(`That file is too large. The limit is ${MAX_UPLOAD_LABEL}.`);
+  if (input.size > (limits?.maxBytes ?? MAX_UPLOAD_BYTES)) throw new Error(`The file ${input.name.slice(-60)} is too large. The limit is ${limits?.maxLabel ?? MAX_UPLOAD_LABEL}.`);
   const ext = input.name.split(".").pop()?.toLowerCase() ?? "";
-  const mimeType = TYPES[ext];
-  if (!mimeType) throw new Error(`That file type is not allowed. Upload a ${ACCEPT_LABEL} file.`);
+  const mimeType = limits && !limits.types.includes(ext) ? undefined : TYPES[ext];
+  if (!mimeType) throw new Error(`That file type is not allowed. Upload a ${limits?.typesLabel ?? ACCEPT_LABEL} file.`);
   const storedPath = `${folder}/${randomBytes(16).toString("hex")}.${ext}`;
   await mkdir(path.join(/* turbopackIgnore: true */ ROOT, folder), { recursive: true });
   await writeFile(path.join(/* turbopackIgnore: true */ ROOT, storedPath), Buffer.from(await input.arrayBuffer()));

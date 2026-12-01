@@ -48,3 +48,4 @@ next-env.d.ts
 
 # server backups pulled to this machine (student data, never commit)
 backups/
+.dev-credentials.txt

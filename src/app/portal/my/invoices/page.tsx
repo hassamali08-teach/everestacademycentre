@@ -62,7 +62,15 @@ export default async function MyInvoices({ searchParams }: PageProps<"/portal/my
                     <td>
                       <Badge value={i.status} />
                     </td>
-                    <td className="text-right">
+                    <td className="space-y-1.5 text-right">
+                      <a href={`/print/invoice/${i.id}`} className="block whitespace-nowrap text-xs font-semibold text-sky-600 hover:underline">
+                        Print
+                      </a>
+                      {i.payments.map((p) => (
+                        <a key={p.id} href={`/print/receipt/${p.id}`} className="block whitespace-nowrap text-xs font-semibold text-sky-600 hover:underline">
+                          Receipt {p.receiptNumber}
+                        </a>
+                      ))}
                       {(i.status === "UNPAID" || i.status === "PARTIAL") && online && (
                         <form action={openPayPage}>
                           <input type="hidden" name="id" value={i.id} />

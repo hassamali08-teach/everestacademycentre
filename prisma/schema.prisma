@@ -63,6 +63,7 @@ model User {
   updatedAt    DateTime  @updatedAt
 
   staff     Staff[]
+  resets    PasswordReset[]
   students  Student[] @relation("StudentUser")
   children  Student[] @relation("ParentUser")
   auditLogs AuditLog[]
@@ -95,6 +96,9 @@ model School {
   events     Event[]
   expenses   Expense[]
   payments   PaymentSetting?
+  emailSetting EmailSetting?
+  leaves     Leave[]
+  emailLogs  EmailLog[]
 }
 
 model AcademicSession {
@@ -151,6 +155,7 @@ model Subject {
   homework    Homework[]
   materials   StudyMaterial[]
   examPapers  ExamPaper[]
+  liveClasses LiveClass[]
 
   @@index([classId])
 }
@@ -192,6 +197,8 @@ model Staff {
   staffRole StaffRole?       @relation(fields: [staffRoleId], references: [id])
   subjects  TeacherSubject[]
   routines  Routine[]
+  attendance StaffAttendance[]
+  leaves    Leave[]
 
   @@index([schoolId])
   @@index([userId])
@@ -263,6 +270,7 @@ model Student {
   results    ExamResult[]
   documents  Document[]
   homework   HomeworkSubmission[]
+  leaves     Leave[]
 
   @@index([schoolId, sessionId])
   @@index([userId])
@@ -592,4 +600,119 @@ model PaymentSetting {
   updatedById       String?
 
   school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+}
+
+// Outgoing email (SMTP) for one school, entered by an admin in the portal. The password is stored encrypted.
+model EmailSetting {
+  schoolId     Int      @id
+  enabled      Boolean  @default(false)
+  host         String?
+  port         Int      @default(587)
+  secure       Boolean  @default(false)
+  username     String?
+  passwordEnc  String?
+  passwordHint String?
+  fromName     String?
+  fromEmail    String?
+  replyTo      String?
+  // Where the office receives copies of new applications and inquiries.
+  officeEmail  String?
+  updatedAt    DateTime @updatedAt
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+}
+
+// A record of every email the system tried to send, so the office can see what went out.
+model EmailLog {
+  id        Int      @id @default(autoincrement())
+  schoolId  Int?
+  to        String
+  subject   String
+  kind      String
+  status    String // sent | failed | skipped
+  error     String?
+  createdAt DateTime @default(now())
+
+  school School? @relation(fields: [schoolId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+}
+
+// One-time link for "forgot password". Only a hash of the token is stored.
+model PasswordReset {
+  id        Int       @id @default(autoincrement())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model StaffAttendance {
+  id      Int              @id @default(autoincrement())
+  staffId Int
+  date    DateTime         @db.Date
+  status  AttendanceStatus
+  note    String?
+
+  staff Staff @relation(fields: [staffId], references: [id], onDelete: Cascade)
+
+  @@unique([staffId, date])
+  @@index([date])
+}
+
+// Leave request for a staff member or a student.
+model Leave {
+  id        Int      @id @default(autoincrement())
+  schoolId  Int
+  staffId   Int?
+  studentId Int?
+  startDate DateTime @db.Date
+  endDate   DateTime @db.Date
+  reason    String
+  status    String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  decidedBy String?
+  createdAt DateTime @default(now())
+
+  school  School   @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  staff   Staff?   @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  student Student? @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([schoolId, status])
+}
+
+// A scheduled online class: a meeting link (Zoom, Meet, Teams) for the students of a subject.
+model LiveClass {
+  id          Int      @id @default(autoincrement())
+  subjectId   Int
+  title       String
+  url         String
+  startsAt    DateTime
+  durationMin Int      @default(60)
+  createdById String?
+  createdAt   DateTime @default(now())
+
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@index([subjectId, startsAt])
+}
+
+// Blog post on the public website.
+model Post {
+  id          Int       @id @default(autoincrement())
+  slug        String    @unique
+  title       String
+  excerpt     String?
+  body        String
+  coverImage  String?
+  authorName  String?
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([publishedAt])
 }

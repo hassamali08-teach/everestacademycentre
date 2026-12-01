@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Check, X } from "lucide-react";
+import { FileLink } from "@/components/portal/file-link";
 import { Card, Empty, PageTitle, fmtDate } from "@/components/portal/kit";
 import { Submit } from "@/components/portal/submit";
 import { requireStaff } from "@/lib/auth";
@@ -20,7 +21,7 @@ export default async function Admissions() {
 
   return (
     <>
-      <PageTitle title="Admissions" sub="Applications submitted through the website registration form. Approving one admits the student and assigns their numbers.">
+      <PageTitle title="Admissions" sub="Applications and course orders from the website. Approving one admits the student and assigns their numbers.">
         <Link href="/portal/students/new" className="p-btn-primary">
           Admit manually
         </Link>
@@ -65,6 +66,14 @@ export default async function Admissions() {
                     ))}
                   </p>
                 )}
+                {s.documents.length > 0 && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {s.documents.map((d) => (
+                      <FileLink key={d.id} kind="document" id={d.id} name={`${d.kind}: ${d.fileName}`} bytes={d.size} />
+                    ))}
+                  </div>
+                )}
+                {s.note && <p className="mt-4 rounded-2xl bg-ice px-3.5 py-2.5 text-sm text-ink/80">{s.note}</p>}
               </div>
               <div className="flex gap-2 border-t border-line bg-ice/50 p-4">
                 <form action={setStudentStatus} className="flex-1">

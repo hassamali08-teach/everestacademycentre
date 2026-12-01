@@ -5,10 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CalendarCheck, CalendarClock, ClipboardCheck, CreditCard, ExternalLink, FileCheck2, FolderOpen, GraduationCap, Inbox, KeyRound, LayoutDashboard, Library, LogOut, Megaphone, Menu, NotebookPen, Receipt, Users, X, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, CalendarClock, CalendarDays, CalendarOff, Mail, Newspaper, ShieldCheck, UserCheck, Video, Wallet, ClipboardCheck, CreditCard, ExternalLink, FileCheck2, FolderOpen, GraduationCap, Inbox, KeyRound, LayoutDashboard, Library, LogOut, Megaphone, Menu, NotebookPen, Receipt, Users, X, type LucideIcon } from "lucide-react";
 import type { NavItem } from "@/lib/nav";
 
-const icons: Record<string, LucideIcon> = { CalendarCheck, CalendarClock, ClipboardCheck, CreditCard, FileCheck2, FolderOpen, NotebookPen, GraduationCap, Inbox, KeyRound, LayoutDashboard, Library, Megaphone, Receipt, Users };
+const icons: Record<string, LucideIcon> = { ArrowUpRight, CalendarCheck, CalendarClock, CalendarDays, CalendarOff, Mail, Newspaper, ShieldCheck, UserCheck, Video, Wallet, ClipboardCheck, CreditCard, FileCheck2, FolderOpen, NotebookPen, GraduationCap, Inbox, KeyRound, LayoutDashboard, Library, Megaphone, Receipt, Users };
 
 type Props = {
   nav: NavItem[];

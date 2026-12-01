@@ -17,13 +17,18 @@ async function RedirectIfSignedIn() {
   return null;
 }
 
+async function ResetNotice({ searchParams }: Pick<PageProps<"/login">, "searchParams">) {
+  if ((await searchParams).reset !== "1") return null;
+  return <p className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">Your new password is saved. Sign in with it below.</p>;
+}
+
 const who = [
   { icon: GraduationCap, title: "Students", text: "Courses, timetable, fees and results" },
   { icon: Users, title: "Parents", text: "Follow your child’s progress and invoices" },
   { icon: ShieldCheck, title: "Staff", text: "Admissions, classes, attendance and accounts" },
 ];
 
-export default function LoginPage() {
+export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <div className="relative grid min-h-dvh bg-sand lg:grid-cols-[1fr_1.05fr]">
       <Suspense fallback={null}>
@@ -53,6 +58,9 @@ export default function LoginPage() {
           </h1>
           <p className="mt-3 text-muted">Use the email address your school account was created with.</p>
 
+          <Suspense fallback={null}>
+            <ResetNotice searchParams={searchParams} />
+          </Suspense>
           <div className="mt-8 rounded-3xl border border-line bg-white p-6 shadow-chip">
             <ActionForm action={login} className="space-y-4">
               <label className="block">
@@ -66,7 +74,12 @@ export default function LoginPage() {
               <Submit className="p-btn-primary w-full !py-3">Sign in</Submit>
             </ActionForm>
           </div>
-          <p className="mt-5 text-sm leading-relaxed text-muted">Forgot your password or do not have an account yet? Contact the school office and they will set it up for you.</p>
+          <p className="mt-5 text-sm leading-relaxed text-muted">
+            <Link href="/forgot" className="font-semibold text-navy-900 underline decoration-sky-500/50 underline-offset-4 hover:decoration-sky-600">
+              Forgot your password?
+            </Link>{" "}
+            No account yet? Contact the school office and they will set one up for you.
+          </p>
         </div>
       </div>
 

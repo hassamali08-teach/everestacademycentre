@@ -12,11 +12,32 @@ export default async function MyNotices({ searchParams }: PageProps<"/portal/my/
     orderBy: { createdAt: "desc" },
     take: 50,
   });
+  const today = new Date(`${new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto" }).format(new Date())}T00:00:00Z`);
+  const events = await db.event.findMany({ where: { schoolId: record.schoolId, date: { gte: today } }, orderBy: { date: "asc" }, take: 20 });
 
   return (
     <>
-      <PageTitle title="Notices" sub={record.school.name} />
-      <Card>
+      <PageTitle title="Notices & events" sub={record.school.name} />
+      {events.length > 0 && (
+        <Card title="Upcoming events" className="mb-6">
+          <ul className="divide-y divide-line">
+            {events.map((e) => (
+              <li key={e.id} className="flex items-start gap-4 px-5 py-4">
+                <div className="w-14 shrink-0 rounded-2xl bg-ice py-2 text-center leading-none">
+                  <span className="block text-[0.65rem] font-bold uppercase tracking-wider text-sky-600">{new Intl.DateTimeFormat("en-CA", { month: "short", timeZone: "UTC" }).format(e.date)}</span>
+                  <span className="mt-1 block text-xl font-semibold text-navy-900">{e.date.getUTCDate()}</span>
+                </div>
+                <div className="min-w-0">
+                  <p className="font-semibold text-navy-900">{e.title}</p>
+                  <p className="text-xs text-muted">{fmtDate(e.date)}</p>
+                  {e.body && <p className="mt-1.5 whitespace-pre-line text-sm text-muted">{e.body}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+      <Card title={events.length ? "Notices" : undefined}>
         {notices.length ? (
           <ul className="divide-y divide-line">
             {notices.map((n) => (

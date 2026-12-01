@@ -15,6 +15,9 @@ export default async function MyResults({ searchParams }: PageProps<"/portal/my/
     <>
       <PageTitle title="Results" sub={`${record.name} · ${record.session.label}`}>
         {switcher}
+        <a href={`/print/report-card/${record.id}`} className="p-btn-ghost">
+          Print report card
+        </a>
       </PageTitle>
       {exams.length ? (
         <div className="space-y-6">

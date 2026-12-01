@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, KeyRound, Mail, Phone, Plus } from "lucide-react";
+import { ArrowLeft, KeyRound, Mail, Phone, Plus, Printer } from "lucide-react";
+import { FileLink } from "@/components/portal/file-link";
 import { ActionForm } from "@/components/portal/form";
 import { Badge, Card, Empty, PageTitle, TableWrap, fmtDate, fmtMoney } from "@/components/portal/kit";
 import { StudentForm } from "@/components/portal/student-form";
@@ -10,6 +11,7 @@ import { db } from "@/lib/db";
 import { classOptions } from "@/lib/options";
 import { workContext } from "@/lib/school";
 import { createStudentLogin, saveStudent, setStudentStatus } from "../../actions";
+import { deleteDocument, uploadDocument } from "../../office-actions";
 
 export const metadata = { title: "Student" };
 
@@ -20,7 +22,7 @@ export default async function StudentPage({ params }: PageProps<"/portal/student
   const s = id
     ? await db.student.findFirst({
         where: { id, schoolId },
-        include: { session: true, section: { include: { schoolClass: true } }, subjects: { include: { subject: true } }, invoices: { orderBy: { dateIssued: "desc" }, include: { payments: true } }, user: true, parent: true },
+        include: { session: true, section: { include: { schoolClass: true } }, subjects: { include: { subject: true } }, documents: { orderBy: { id: "asc" } }, invoices: { orderBy: { dateIssued: "desc" }, include: { payments: true } }, user: true, parent: true },
       })
     : null;
   if (!s) notFound();
@@ -200,6 +202,61 @@ export default async function StudentPage({ params }: PageProps<"/portal/student
               </div>
             </Card>
           )}
+
+          <Card title="Print">
+            <div className="grid gap-2 p-5">
+              {[
+                ["ID card", `/print/id-card/${s.id}`],
+                ["Enrolment certificate", `/print/certificate/${s.id}`],
+                ["Completion certificate", `/print/certificate/${s.id}?type=completion`],
+                ["Report card", `/print/report-card/${s.id}`],
+              ].map(([label, href]) => (
+                <a key={label} href={href} className="p-btn-ghost w-full !justify-start">
+                  <Printer className="size-4" /> {label}
+                </a>
+              ))}
+            </div>
+          </Card>
+
+          <Card title="Documents">
+            <div className="space-y-3 p-5">
+              {s.documents.length ? (
+                s.documents.map((d) => (
+                  <div key={d.id} className="space-y-1.5">
+                    <p className="flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wide text-muted">
+                      {d.kind} <span className="font-normal normal-case tracking-normal">{fmtDate(d.uploadedAt)}</span>
+                    </p>
+                    <div className="flex items-center gap-2">
+                      <FileLink kind="document" id={d.id} name={d.fileName} bytes={d.size} />
+                      {canEdit && (
+                        <form action={deleteDocument}>
+                          <input type="hidden" name="id" value={d.id} />
+                          <Submit className="text-xs font-semibold text-red-600 hover:underline" confirm={`Delete ${d.fileName}? This cannot be undone.`}>
+                            Delete
+                          </Submit>
+                        </form>
+                      )}
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <p className="text-sm text-muted">No documents on file.</p>
+              )}
+              {canEdit && (
+                <ActionForm action={uploadDocument} className="space-y-2 border-t border-line pt-4">
+                  <input type="hidden" name="studentId" value={s.id} />
+                  <select name="kind" className="p-input" aria-label="Document type">
+                    {["ID document", "Transcript", "Proof of address", "Other"].map((k) => (
+                      <option key={k}>{k}</option>
+                    ))}
+                  </select>
+                  <input name="file" type="file" required accept=".pdf,.png,.jpg,.jpeg,.webp" className="p-input !py-2 text-sm" aria-label="File" />
+                  <Submit className="p-btn-ghost w-full">Add document</Submit>
+                  <p className="text-xs text-muted">PDF, JPG or PNG, up to 6 MB. Stored privately.</p>
+                </ActionForm>
+              )}
+            </div>
+          </Card>
 
           {others.length > 0 && (
             <Card title="Other sessions">
