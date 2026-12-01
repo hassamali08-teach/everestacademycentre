@@ -25,6 +25,8 @@ export function transport(s: Pick<MailSettings, "host" | "port" | "secure" | "us
     port: s.port,
     secure: s.secure,
     auth: s.username ? { user: s.username, pass: s.password ?? "" } : undefined,
+    // The server's own mail program (same machine): nothing travels over a network, and its certificate is self-signed.
+    ignoreTLS: ["127.0.0.1", "localhost", "::1"].includes(s.host.trim().toLowerCase()),
     connectionTimeout: 10_000,
     greetingTimeout: 10_000,
     socketTimeout: 15_000,
