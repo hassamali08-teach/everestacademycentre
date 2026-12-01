@@ -19,6 +19,7 @@ const kinds: Record<string, string> = {
   "homework-marked": "Homework reviewed",
   "password-reset": "Password reset",
   "course-order": "Course order",
+  "account-invite": "Portal invitation",
   test: "Test email",
 };
 
