@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "everest-web", "runtimeExecutable": "npm", "runtimeArgs": ["run", "start", "--", "-p", "3210"], "port": 3210 }
+  ]
+}

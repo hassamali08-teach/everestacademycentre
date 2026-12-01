@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# portal sign-in details (never commit)
+.portal-credentials.txt
+
+# private uploads in local development
+.uploads/
+
+# server backups pulled to this machine (student data, never commit)
+backups/

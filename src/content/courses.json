@@ -1,0 +1,1243 @@
+{
+ "courses": [
+  {
+   "id": 3705,
+   "slug": "visual-arts-grade-9-open-avi1o",
+   "code": "AVI1O",
+   "title": "Visual Arts",
+   "fullName": "Visual Arts, Grade 9, Open (AVI1O)",
+   "grade": "Grade 9",
+   "level": null,
+   "price": 600,
+   "image": "/courses/AVI1O.webp",
+   "description": [
+    "This course is exploratory in nature, offering an overview of visual arts as a foundation for further study. Students will become familiar with the elements and principles of design and the expressive qualities of various materials by using a range of media, processes, techniques, and styles. Students will use the creative and critical analysis processes and will interpret art within a personal, contemporary, and historical context.",
+    "Prerequisite: None"
+   ],
+   "prerequisite": "None"
+  },
+  {
+   "id": 3701,
+   "slug": "building-the-entrepreneurial-mindset-grade-9-open-bem1o",
+   "code": "BEM1O",
+   "title": "Building the Entrepreneurial Mindset",
+   "fullName": "Building the Entrepreneurial Mindset, Grade 9, Open (BEM1O)",
+   "grade": "Grade 9",
+   "level": null,
+   "price": 600,
+   "image": "/courses/BEM1O.webp",
+   "description": [
+    "In this course, students will learn what makes an entrepreneur thrive and the skills required to succeed in today’s business environment. Students will begin to develop their own entrepreneurial mindset, and learn why it’s important to take initiative, adapt to change, find creative solutions, and understand the financial considerations of entrepreneurship. This hands-on course will use business software and applications to help students plan and develop their entrepreneurial ideas and learn how to present them to a target audience. Throughout the course, students will enhance their communications skills as well as develop and refine their project management skills, including goal setting, time management, and networking."
+   ]
+  },
+  {
+   "id": 3695,
+   "slug": "exploring-canadian-geography-grade-9-de-streamed-cgc1w",
+   "code": "CGC1W",
+   "title": "Exploring Canadian Geography",
+   "fullName": "Exploring Canadian Geography, Grade 9, De-streamed (CGC1W)",
+   "grade": "Grade 9",
+   "level": null,
+   "price": 600,
+   "image": "/courses/CGC1W.webp",
+   "description": [
+    "This course builds on learning in Grades 7 and 8 in geography. Students will explore relationships within and between Canada’s natural and human systems and how they interconnect with other parts of the world. Students will also examine environmental and economic issues, and their impact related to topics such as natural resources and industries, careers, land use and responsible development, and sustainability. In addition, students will understand the connections that diverse communities and individuals have with the physical environment and each other throughout Canada, including First Nations, Métis, and Inuit perspectives. Students will apply geographic thinking, use the geographic inquiry process, and use geospatial technologies throughout their investigations.",
+    "Prerequisite: None"
+   ],
+   "prerequisite": "None"
+  },
+  {
+   "id": 3693,
+   "slug": "english-grade-9-de-streamed-enl1w",
+   "code": "ENL1W",
+   "title": "English",
+   "fullName": "English, Grade 9, De-streamed (ENL1W)",
+   "grade": "Grade 9",
+   "level": null,
+   "price": 600,
+   "image": "/courses/ENL1W.webp",
+   "description": [
+    "This course enables students to continue to develop and consolidate the foundational knowledge and skills that they need for reading, writing, and oral and visual communication. Throughout the course, students will continue to enhance their media literacy and critical literacy skills, and to develop and apply transferable skills, including digital literacy. Students will also make connections to their lived experiences and to society and increase their understanding of the importance of language and literacy across the curriculum.",
+    "Prerequisite: None"
+   ],
+   "prerequisite": "None"
+  },
+  {
+   "id": 3311,
+   "slug": "fsf1o-core-french-grade-9",
+   "code": "FSF1O",
+   "title": "Core French",
+   "fullName": "FSF1O Core French (Grade 9)",
+   "grade": "Grade 9",
+   "level": null,
+   "price": 600,
+   "image": "/courses/FSF1O.webp",
+   "description": [
+    "Embark on your French language journey with our introductory course, designed for students who have little or no prior experience with French!",
+    "Whether you are starting from scratch or have limited previous exposure, this course provides a supportive and structured environment to begin understanding and speaking French effectively.",
+    "Students will engage in guided interactive settings that promote the development of fundamental language skills in listening, speaking, reading, and writing. Discussions will focus on real-life issues and situations to make learning relevant and practical. Additionally, the course will broaden students’ cultural awareness by exploring the diverse French-speaking communities across Canada, enhancing their appreciation and understanding of these vibrant cultures.",
+    "Throughout this course, students will also cultivate various skills essential for lifelong language learning. This program is ideal for anyone looking to lay a strong foundation in French, preparing for further language studies or personal enrichment."
+   ],
+   "discipline": "French as a Second Language",
+   "courseType": "Open",
+   "prerequisite": "None"
+  },
+  {
+   "id": 3703,
+   "slug": "learning-strategies-1-skills-for-success-in-secondary-school-grade-9-open-gls1o",
+   "code": "GLS1O",
+   "title": "Learning Strategies 1: Skills for Success in Secondary School",
+   "fullName": "Learning Strategies 1: Skills for Success in Secondary School, Grade 9, Open (GLS1O)",
+   "grade": "Grade 9",
+   "level": null,
+   "price": 600,
+   "image": "/courses/GLS1O.webp",
+   "description": [
+    "This course focuses on learning strategies to help students become better, more independent",
+    "learners. Students will learn how to develop and apply literacy and numeracy skills, personal management skills, and interpersonal and teamwork skills to improve their learning and",
+    "achievement in school, the workplace, and the community.The course helps students build",
+    "confidence and motivation to pursue opportunities for success in secondary school and beyond.",
+    "Prerequisite: None"
+   ],
+   "prerequisite": "None"
+  },
+  {
+   "id": 3309,
+   "slug": "mth1w-mathematics-grade-9",
+   "code": "MTH1W",
+   "title": "Mathematics",
+   "fullName": "MTH1W Mathematics (Grade 9)",
+   "grade": "Grade 9",
+   "level": null,
+   "price": 600,
+   "image": "/courses/MTH1W.webp",
+   "description": [
+    "Explore the next level of mathematical concepts with our comprehensive course designed to strengthen and expand your understanding of mathematics!",
+    "This course covers a wide range of topics including number sense and operations, algebra, measurement, geometry, data analysis, probability, and financial literacy. Through the use of mathematical processes, modeling, and coding, students will gain a deeper insight into the mathematics they learn and how to apply it to real-world situations that are culturally relevant and responsive.",
+    "Participants will further enhance their mathematical reasoning skills, such as proportional reasoning, spatial reasoning, and algebraic reasoning, through problem-solving activities and thoughtful communication of their ideas.",
+    "Dive into this course to develop critical mathematical skills that will serve you well in academic pursuits and everyday life!"
+   ],
+   "discipline": "Mathematics",
+   "courseType": "De-streamed",
+   "prerequisite": "None"
+  },
+  {
+   "id": 3697,
+   "slug": "healthy-active-living-education-grade-9-open-ppl1o",
+   "code": "PPL1O",
+   "title": "Healthy Active Living Education",
+   "fullName": "Healthy Active Living Education, Grade 9, Open (PPL1O)",
+   "grade": "Grade 9",
+   "level": null,
+   "price": 600,
+   "image": "/courses/PPL1O.webp",
+   "description": [
+    "This course equips students with the knowledge and skills they need to make healthy choices now and lead healthy, active lives in the future. Through participation in a wide range of physical activities, students develop knowledge and skills related to movement competence and personal fitness that provide a foundation for active living. Students also acquire an understanding of the factors and skills that contribute to healthy development and learn how their own well-being is affected by, and affects, the world around them. Students build their sense of self, learn to interact positively with others, and develop their ability to think critically and creatively.",
+    "Prerequisite: None"
+   ],
+   "prerequisite": "None"
+  },
+  {
+   "id": 3307,
+   "slug": "snc1w-science-grade-9",
+   "code": "SNC1W",
+   "title": "Science",
+   "fullName": "SNC1W Science (Grade 9)",
+   "grade": "Grade 9",
+   "level": null,
+   "price": 600,
+   "image": "/courses/SNC1W.webp",
+   "description": [
+    "Discover the fascinating world of science in our online course for ninth-grade students!",
+    "Get ready to immerse yourself in an exciting journey through biology, chemistry, physics, and Earth and space sciences. In this course, you’ll explore how science connects with technology, society, and the environment, opening up a world of possibilities and discoveries!",
+    "Throughout this thrilling adventure, you’ll develop cutting-edge STEM skills through scientific research, experimentation, and ingenious design. You’ll be ready to tackle real-world challenges and become a scientifically literate global citizen.",
+    "Join us and unleash your scientific potential in our online course! Your journey to knowledge and exploration starts here!"
+   ],
+   "discipline": "Science",
+   "courseType": "De-streamed",
+   "prerequisite": "None"
+  },
+  {
+   "id": 3699,
+   "slug": "technology-and-the-skilled-trades-grade-9-open-tas1o",
+   "code": "TAS1O",
+   "title": "Technology and the Skilled Trades",
+   "fullName": "Technology and the Skilled Trades, Grade 9, Open (TAS1O)",
+   "grade": "Grade 9",
+   "level": null,
+   "price": 600,
+   "image": "/courses/TAS1O.webp",
+   "description": [
+    "This hands-on course enables students to further explore the engineering design process and develop other technological knowledge and skills introduced in earlier grades. Students will design and safely create prototypes, products, and/or services, working with tools and technologies from various industries. As students develop their projects to address real-life problems, they will apply technological concepts such as precision measurement, as well as health and safety standards. Students will begin to explore job skills programs and education and training pathways, including skilled trades, that can lead to a variety of careers.",
+    "Prerequisite: None"
+   ],
+   "prerequisite": "None"
+  },
+  {
+   "id": 3313,
+   "slug": "avi2o-visual-arts-grade-10",
+   "code": "AVI2O",
+   "title": "Visual Arts",
+   "fullName": "AVI2O Visual Arts (Grade 10)",
+   "grade": "Grade 10",
+   "level": null,
+   "price": 600,
+   "image": "/courses/AVI2O.webp",
+   "description": [
+    "Unlock your artistic potential with our innovative art course, designed to expand your creative skills through the exploration of new ideas, materials, and artistic processes!",
+    "This course encourages students to experiment and innovate, providing a broad platform for artistic growth and expression.",
+    "Students will learn to apply the elements and principles of design effectively as they navigate the creative process, exploring various artistic forms and techniques. The course also emphasizes the importance of the critical analysis process, enabling students to reflect on and interpret artworks from personal, contemporary, and historical perspectives.",
+    "This course is perfect for students looking to deepen their understanding of art and develop a more comprehensive and nuanced approach to creating and presenting their own works. Whether you’re aspiring to become a professional artist or seeking to enhance your creative abilities, this course offers the tools and inspiration needed to advance your artistic journey."
+   ],
+   "discipline": "The Arts",
+   "courseType": "Open",
+   "prerequisite": "None"
+  },
+  {
+   "id": 3689,
+   "slug": "launching-and-leading-a-business-grade-10-open-bep2o",
+   "code": "BEP2O",
+   "title": "Launching and Leading a Business",
+   "fullName": "Launching and Leading a Business, Grade 10, Open (BEP2O)",
+   "grade": "Grade 10",
+   "level": null,
+   "price": 600,
+   "image": "/courses/BEP2O.webp",
+   "description": [
+    "This course introduces students to the world of business and what is required to be successful, ethical, and responsible in today’s economy. Students will develop the knowledge and skills needed to be an entrepreneur who knows how to respond to local and global market opportunities. Throughout the course, students will explore and understand the responsibility of managing different functions of a business. This includes accounting, marketing, information and communication technology, financial management, human resources, and production.",
+    "Prerequisite: None"
+   ],
+   "prerequisite": "None"
+  },
+  {
+   "id": 3329,
+   "slug": "chc2d-canadian-history-since-world-war-i-grade-10",
+   "code": "CHC2D",
+   "title": "Canadian History since World War I",
+   "fullName": "CHC2D Canadian History since World War I (Grade 10)",
+   "grade": "Grade 10",
+   "level": null,
+   "price": 600,
+   "image": "/courses/CHC2D.webp",
+   "description": [
+    "Explore the pivotal moments in Canadian history since 1914 with our comprehensive course that delves into the social, economic, and political developments that have shaped the nation!",
+    "This course offers a deep examination of the impact of these events on various individuals, groups, and communities, including First Nations, Métis, and Inuit communities.",
+    "Students will study the dynamics of conflict and cooperation within Canadian society, Canada’s evolving role on the global stage, and the influence of key individuals, organizations, and events on Canadian identities, citizenship, and heritage. Special emphasis is placed on understanding the significant political developments and government policies that have affected First Nations, Métis, and Inuit communities.",
+    "Through this course, students will enhance their ability to apply concepts of historical thinking and the historical inquiry process. This includes interpreting and analyzing evidence to investigate major issues and events in recent Canadian history. Ideal for students interested in gaining a thorough understanding of Canada’s past and its continued influence on the present and future, this course equips them with critical thinking skills and a nuanced perspective on national history."
+   ],
+   "discipline": "Canadian and World Studies",
+   "courseType": "Academic",
+   "prerequisite": "None"
+  },
+  {
+   "id": 3325,
+   "slug": "chv2o-civics-and-citizenship-grade-10",
+   "code": "CHV2O",
+   "title": "Civics and Citizenship",
+   "fullName": "CHV2O Civics and Citizenship (Grade 10)",
+   "grade": "Grade 10",
+   "level": null,
+   "price": 600,
+   "image": "/courses/CHV2O.webp",
+   "description": [
+    "Embark on a journey to become an informed and active citizen with our course designed to deepen your understanding of the rights and responsibilities inherent in a democratic society!",
+    "This course allows students to explore significant civic issues and the impactful role of social media on public opinion and political engagement. Students will learn about the importance of civic engagement and how political processes function at local, national, and global levels.",
+    "Through the application of political thinking and the political inquiry process, students will investigate and express informed opinions on various political issues and developments that are relevant today and of personal interest. Additionally, the course covers essential topics such as digital literacy and critical-thinking skills, understanding the mechanisms of government, and Indigenous governance systems.",
+    "Students will also gain insights into the historical foundations of rights and freedoms in Canada, examine how government policies can affect individuals’ lives and the economy, and explore opportunities for community service. This course is perfect for students eager to understand the complexities of being an engaged citizen and looking to make a positive impact in their communities and beyond.Prerequisite: None"
+   ],
+   "discipline": "Politics (Civics)",
+   "courseType": "Open",
+   "prerequisite": "None"
+  },
+  {
+   "id": 3323,
+   "slug": "eng2d-english-grade-10",
+   "code": "ENG2D",
+   "title": "English",
+   "fullName": "ENG2D English ( Grade 10)",
+   "grade": "Grade 10",
+   "level": null,
+   "price": 600,
+   "image": "/courses/ENG2D.webp",
+   "description": [
+    "Enhance your communication skills with our comprehensive course designed to broaden your abilities in oral communication, reading, writing, and media literacy!",
+    "This course prepares students for academic success in secondary school and beyond, equipping them with the necessary skills for effective daily communication. Students will engage with a variety of literary texts, both contemporary and historical, analyze informational and graphic texts, and create diverse oral, written, and media texts.",
+    "A key focus of the course is the strategic use of communication techniques that enhance clarity and effectiveness. Students will learn to choose and apply these strategies selectively to improve their ability to convey information and ideas effectively.",
+    "This course is tailored to prepare students for the compulsory Grade 11 university or college preparation courses, setting a solid foundation for advanced studies in various fields. It’s ideal for students seeking to refine their communication skills comprehensively, ensuring readiness for future academic challenges and career opportunities."
+   ],
+   "discipline": "English",
+   "courseType": "Academic",
+   "prerequisite": "English, Grade 9, Academic or Applied"
+  },
+  {
+   "id": 3691,
+   "slug": "core-french-grade-10-open-fsf2o",
+   "code": "FSF2O",
+   "title": "Core French",
+   "fullName": "Core French, Grade 10, Open (FSF2O)",
+   "grade": "Grade 10",
+   "level": null,
+   "price": 600,
+   "image": "/courses/FSF2O.webp",
+   "description": [
+    "This course provides opportunities for students to speak French in guided and structured interactive settings. Students will communicate about matters of personal interest and familiar topics through listening, speaking, reading, and writing in real-life situations, using print, oral, visual, and electronic texts. Students will develop a general understanding and appreciation of diverse French-speaking communities, as well as skills necessary for lifelong language learning.",
+    "Prerequisite: Core French, Grade 9, Open"
+   ],
+   "prerequisite": "Core French, Grade 9, Open"
+  },
+  {
+   "id": 3327,
+   "slug": "glc2o-career-studies-grade-10",
+   "code": "GLC2O",
+   "title": "Career Studies",
+   "fullName": "GLC2O Career Studies (Grade 10)",
+   "grade": "Grade 10",
+   "level": null,
+   "price": 600,
+   "image": "/courses/GLC2O.webp",
+   "description": [
+    "Prepare for the future with our course designed to enhance your educational and career/life planning!",
+    "This course provides students with the opportunity to develop essential skills, knowledge, and habits that are vital for navigating both education and career paths effectively. Students will explore global work trends and engage in activities within the school and community to strengthen their transferable skills and adaptability to the ever-evolving work environment.",
+    "Through a process of exploration, reflective practice, and decision-making, students will align their skills, interests, and values with their postsecondary options, whether that involves apprenticeship training, college, community living, university, or entering the workplace directly. They will also set realistic goals and devise a detailed plan for their first postsecondary year.",
+    "An important component of this course is financial literacy; students will learn about personal financial management, including understanding various saving and borrowing tools and how to use them strategically. Additionally, they will develop a budget for their first year after secondary school, ensuring they are well-prepared for the financial aspects of postsecondary life.",
+    "This course is ideal for students looking to make informed decisions about their future, offering them the tools and insights needed to approach postsecondary opportunities with confidence and clarity."
+   ],
+   "discipline": "Career Studies",
+   "courseType": "Open",
+   "prerequisite": "None"
+  },
+  {
+   "id": 3317,
+   "slug": "mpm2d-principles-of-mathematics-grade-10",
+   "code": "MPM2D",
+   "title": "Principles of Mathematics",
+   "fullName": "MPM2D Principles of Mathematics (Grade 10)",
+   "grade": "Grade 10",
+   "level": null,
+   "price": 600,
+   "image": "/courses/MPM2D.webp",
+   "description": [
+    "Elevate your mathematical skills with our advanced course designed to broaden your understanding of relationships and enhance your problem-solving and algebraic skills!",
+    "Through investigative learning, the effective use of technology, and abstract reasoning, this course prepares students for complex mathematical challenges.",
+    "Students will delve into the study of quadratic relations and their real-world applications, solve and apply linear systems, and verify properties of geometric figures using analytic geometry. Additionally, the course covers the trigonometry of right and acute triangles, providing a comprehensive overview of key mathematical principles.",
+    "Throughout the course, students will be encouraged to reason mathematically and communicate their thought processes clearly as they tackle multi-step problems. This course is ideal for students looking to strengthen their mathematical foundation in preparation for further studies in mathematics, science, engineering, or any field that requires strong analytical skills."
+   ],
+   "discipline": "Mathematics",
+   "courseType": "Academic",
+   "prerequisite": "Grade 9 Mathematics, Academic"
+  },
+  {
+   "id": 3321,
+   "slug": "ppl2o-healthy-active-living-education-grade-10",
+   "code": "PPL2O",
+   "title": "Healthy Active Living Education",
+   "fullName": "PPL2O Healthy Active Living Education (Grade 10)",
+   "grade": "Grade 10",
+   "level": null,
+   "price": 600,
+   "image": "/courses/PPL2O.webp",
+   "description": [
+    "Embark on a journey to a healthier, more active lifestyle with our comprehensive physical education course!",
+    "This program is designed to empower students to make informed, healthy choices that will benefit them throughout their lives. By participating in a variety of physical activities, students will enhance their movement competence and personal fitness, laying a strong foundation for lifelong active living.",
+    "Throughout the course, students will gain a deeper understanding of the factors that contribute to healthy development. They will explore how their well-being is interconnected with the world around them and how positive health choices can influence personal and community wellness. The curriculum also focuses on building students’ self-awareness, enhancing their ability to interact positively with others, and developing critical and creative thinking skills.",
+    "This course is ideal for students seeking to improve their physical health while also gaining valuable life skills that support mental and emotional well-being. It prepares them not only for an active life but also for positive participation in their communities."
+   ],
+   "discipline": "Health and Physical Education",
+   "courseType": "Open",
+   "prerequisite": "None"
+  },
+  {
+   "id": 3315,
+   "slug": "snc2d-science-grade-10",
+   "code": "SNC2D",
+   "title": "Science",
+   "fullName": "SNC2D Science, (Grade 10)",
+   "grade": "Grade 10",
+   "level": null,
+   "price": 600,
+   "image": "/courses/SNC2D.webp",
+   "description": [
+    "Deepen your scientific knowledge with our comprehensive course designed to enhance your understanding of key concepts in biology, chemistry, earth and space science, and physics!",
+    "This course explores the complex interrelationships between science, technology, society, and the environment, providing students with a holistic view of modern scientific challenges.",
+    "Students will have numerous opportunities to advance their scientific investigation skills through planning and conducting detailed investigations. The course curriculum includes an in-depth study of the connections between cells and systems in animals and plants, the dynamics of chemical reactions with a focus on acid-base reactions, the forces that influence climate and contribute to climate change, and the intriguing interactions between light and matter.",
+    "This course is ideal for students eager to explore a wide range of scientific disciplines and develop a comprehensive understanding of how these areas are interconnected and impact the world around us. Through hands-on experiments and rigorous theoretical study, students will prepare for advanced studies in science and related fields."
+   ],
+   "discipline": "Science",
+   "courseType": "Academic",
+   "prerequisite": "Science, Grade 9, Academic or Applied"
+  },
+  {
+   "id": 3678,
+   "slug": "visual-arts-grade-11-university-college-preparation-avi3m",
+   "code": "AVI3M",
+   "title": "Visual Arts",
+   "fullName": "Visual Arts, Grade 11, University/College Preparation (AVI3M)",
+   "grade": "Grade 11",
+   "level": null,
+   "price": 600,
+   "image": "/courses/AVI3M.webp",
+   "description": [
+    "Ce cours permet à l’élève d’approfondir ses connaissances en communication orale, en lecture et en écriture. L’interprétation et la production de divers textes oraux ainsi que l’étude d’œuvres contemporaines du Canada français et de quelques extraits significatifs d’œuvres de la littérature française des XXe et XXIe siècles et de quelques extraits significatifs d’œuvres de la francophonie ontarienne, canadienne ou mondiale écrites après 1960 enrichissent le bagage culturel de l’élève et l’amènent à réfléchir aux questions fondamentales de la francophonie et à son engagement envers la langue et la culture d’expression française. La réalisation d’un projet autonome d’envergure lui permet de développer son esprit critique et son autonomie en matière d’apprentissage. L’élève a recours aux technologies de l’information et de la communication pour mener à bien ses recherches et ses travaux. Ce cours est conçu pour préparer l’élève à suivre des cours universitaires et collégiaux ou à intégrer le monde du travail.",
+    "Préalable : Français, 11e année, cours préuniversitaire"
+   ]
+  },
+  {
+   "id": 3340,
+   "slug": "baf3m-financial-accounting-fundamentals-grade-11",
+   "code": "BAF3M",
+   "title": "Financial Accounting Fundamentals",
+   "fullName": "BAF3M Financial Accounting Fundamentals (Grade 11)",
+   "grade": "Grade 11",
+   "level": null,
+   "price": 600,
+   "image": "/courses/BAF3M.webp",
+   "description": [
+    "Dive into the world of accounting with our introductory course, designed to familiarize students with the fundamental principles and procedures of accounting!",
+    "This course offers a solid foundation in understanding how businesses track their income and assets over time. Students will develop crucial financial analysis and decision-making skills that will aid them in their future academic pursuits or career opportunities in business.",
+    "Participants will learn accounting processes for both service and merchandising businesses, delve into computerized accounting systems, and enhance their ability to conduct financial analysis. Additionally, the course addresses important ethical considerations and current issues facing the accounting profession today.",
+    "Ideal for students with an interest in business studies, this course equips them with the knowledge and skills necessary to navigate the financial aspects of businesses effectively, laying the groundwork for advanced studies in accounting or entry into the business world."
+   ],
+   "discipline": "Business Studies",
+   "courseType": "University/College Preparation",
+   "prerequisite": "None"
+  },
+  {
+   "id": 3334,
+   "slug": "cie3m-the-individual-and-the-economy-grade-11",
+   "code": "CIE3M",
+   "title": "The Individual and the Economy",
+   "fullName": "CIE3M The Individual and the Economy (Grade 11)",
+   "grade": "Grade 11",
+   "level": null,
+   "price": 600,
+   "image": "/courses/CIE3M.webp",
+   "description": [
+    "Delve into the complexities of the Canadian economy with our comprehensive economics course!",
+    "This program is designed to provide students with a deep understanding of the key issues and challenges facing Canada’s economic landscape and the various strategies employed to address them. Students will explore the crucial economic roles played by firms, workers, government, and themselves as individual consumers and contributors.",
+    "Throughout the course, students will engage with the concepts of economic thinking and the economic inquiry process. They will learn to apply economic models to assess the impact of economic decisions and issues at individual, regional, and national levels. This analysis will help them understand how these roles collectively contribute to the stability and change within the Canadian economy.",
+    "Ideal for students interested in economics, business, and policy-making, this course equips them with the analytical tools and knowledge needed to critically evaluate economic activities and their broader implications."
+   ],
+   "discipline": "Canadian and World Studies",
+   "courseType": "University/College Preparation",
+   "prerequisite": "Canadian History since World War I, Grade 10, Academic or Applied"
+  },
+  {
+   "id": 3390,
+   "slug": "eng3u-english-grade-11",
+   "code": "ENG3U",
+   "title": "English",
+   "fullName": "ENG3U English (Grade 11)",
+   "grade": "Grade 11",
+   "level": null,
+   "price": 600,
+   "image": "/courses/ENG3U.webp",
+   "description": [
+    "Develop essential literacy, communication, and critical thinking skills with our comprehensive course, designed to prepare you for success in both academic settings and daily life!",
+    "This course emphasizes the analysis of challenging literary texts from a variety of historical periods, countries, and cultures, alongside a diverse array of informational and graphic texts.",
+    "Students will enhance their ability to create compelling oral, written, and media texts across different forms, focusing on using language with precision and clarity. The course also covers the effective and appropriate use of stylistic devices to enhance communication and expression.",
+    "Tailored to pave the way for the compulsory Grade 12 university or college preparation courses, this program equips students with the skills needed to excel in future academic challenges and to articulate ideas thoughtfully and persuasively in various contexts."
+   ],
+   "discipline": "English",
+   "courseType": "University Preparation",
+   "prerequisite": "English, Grade 10, Academic"
+  },
+  {
+   "id": 3342,
+   "slug": "gwl3o-designing-your-future-career-grade-11",
+   "code": "GWL3O",
+   "title": "Designing Your Future Career",
+   "fullName": "GWL3O Designing Your Future Career (Grade 11)",
+   "grade": "Grade 11",
+   "level": null,
+   "price": 600,
+   "image": "/courses/GWL3O.webp",
+   "description": [
+    "Prepare for a successful transition to your chosen postsecondary path with our focused course designed to align your career aspirations with your skills, interests, and personal traits!",
+    "This course guides you through an exploration of various postsecondary options, helping you make informed decisions based on a deep understanding of your own capabilities and ambitions.",
+    "Throughout the course, you will delve into the realities and opportunities of the workplace, examining key factors that influence professional success. You will also refine essential job-search and employability skills to enhance your readiness for the job market. Additionally, the course includes the development of a personalized portfolio, targeted specifically at your chosen career or educational path, and the creation of an action plan to map out your steps to future achievements.",
+    "Ideal for students on the cusp of graduation, this course equips you with the knowledge and tools needed to embark confidently on your postsecondary journey, whether it leads to further education or immediate employment."
+   ],
+   "discipline": "Guidance and Career Education",
+   "courseType": "Open",
+   "prerequisite": "None"
+  },
+  {
+   "id": 3332,
+   "slug": "hrt3m-world-religions-and-belief-traditions-grade-11",
+   "code": "HRT3M",
+   "title": "World Religions and Belief Traditions",
+   "fullName": "HRT3M World Religions and Belief Traditions (Grade 11)",
+   "grade": "Grade 11",
+   "level": null,
+   "price": 600,
+   "image": "/courses/HRT3M.webp",
+   "description": [
+    "Embark on an enlightening journey through various world religions and belief traditions with our engaging course!",
+    "This program offers students a comprehensive overview of the diverse religious landscapes and the fundamental terms and concepts essential for understanding these beliefs. Students will investigate how different religions and belief systems address human needs and the intricate relationship between belief and action.",
+    "Throughout the course, students will delve into sacred writings and teachings, exploring how concepts of time and place shape religious and belief traditions across the globe. They will also enhance their research and inquiry skills, focusing on the study of human expressions of belief.",
+    "This course is ideal for students looking to gain a deeper appreciation of global cultures and religious practices, fostering a greater understanding of the ways in which these beliefs influence both individual lives and wider societal norms."
+   ],
+   "discipline": "Social Sciences and Humanities",
+   "courseType": "University/College Preparation",
+   "prerequisite": "None"
+  },
+  {
+   "id": 3686,
+   "slug": "introduction-to-anthropology-psychology-and-sociology-grade-11-university-preparation-hsp3u",
+   "code": "HSP3U",
+   "title": "Introduction to Anthropology, Psychology, and Sociology",
+   "fullName": "Introduction to Anthropology, Psychology, and Sociology, Grade 11, University Preparation (HSP3U)",
+   "grade": "Grade 11",
+   "level": null,
+   "price": 600,
+   "image": "/courses/HSP3U.webp",
+   "description": [
+    "This course provides students with opportunities to think critically about theories, questions, and issues related to anthropology, psychology, and sociology. Students will develop an understanding of the approaches and research methods used by social scientists. They will be given opportunities to explore theories from a variety of perspectives, to conduct social science research, and to become familiar with current thinking on a range of issues within the three disciplines.",
+    "Prerequisite: The Grade 10 academic course in English, or the Grade 10 academic history course (Canadian and world studies)"
+   ],
+   "prerequisite": "The Grade 10 academic course in English, or the Grade 10 academic history course (Canadian and world studies)"
+  },
+  {
+   "id": 3338,
+   "slug": "ics3u-introduction-to-computer-science-grade-11",
+   "code": "ICS3U",
+   "title": "Introduction to Computer Science",
+   "fullName": "ICS3U Introduction to Computer Science (Grade 11)",
+   "grade": "Grade 11",
+   "level": null,
+   "price": 600,
+   "image": "/courses/ICS3U.webp",
+   "description": [
+    "Embark on your journey into computer science with our introductory course, designed to immerse students in the world of software development!",
+    "In this course, students will learn to design software both independently and collaboratively, utilizing industry-standard programming tools and applying the software development life-cycle model.",
+    "Participants will gain hands-on experience in writing and utilizing subprograms within larger computer programs. As students’ understanding of the computing environment expands, they will be encouraged to develop creative solutions to a variety of problems, enhancing their problem-solving and programming skills.",
+    "Furthermore, the course covers important topics such as environmental and ergonomic issues in computing, emerging research in computer science, and global career trends in computer-related fields. This course is ideal for students looking to pursue careers in technology, providing foundational skills and knowledge in computer science that pave the way for further education and career opportunities."
+   ],
+   "discipline": "Computer Studies",
+   "courseType": "University Preparation",
+   "prerequisite": "None"
+  },
+  {
+   "id": 3680,
+   "slug": "functions-and-applications-university-college-preparation-mcf3m",
+   "code": "MCF3M",
+   "title": "Functions and Applications",
+   "fullName": "Functions and Applications, University/College Preparation (MCF3M)",
+   "grade": "Grade 11",
+   "level": null,
+   "price": 600,
+   "image": "/courses/MCF3M.webp",
+   "description": [
+    "This course introduces basic features of the function by extending students’ experiences with quadratic relations. It focuses on quadratic, trigonometric, and exponential functions and their use in modelling real-world situations. Students will represent functions numerically, graphically, and algebraically; simplify expressions; solve equations; and solve problems relating to applications. Students will reason mathematically and communicate their thinking as they solve multi-step problems.",
+    "Prerequisite: Principles of Mathematics, Grade 10, Academic, or Foundations of Mathematics, Grade 10, Applied"
+   ],
+   "prerequisite": "Principles of Mathematics, Grade 10, Academic, or Foundations of Mathematics, Grade 10, Applied"
+  },
+  {
+   "id": 3392,
+   "slug": "mcr3u-functions-grade-11",
+   "code": "MCR3U",
+   "title": "Functions",
+   "fullName": "MCR3U Functions (Grade 11)",
+   "grade": "Grade 11",
+   "level": null,
+   "price": 600,
+   "image": "/courses/MCR3U.webp",
+   "description": [
+    "Elevate your mathematical understanding with our course that explores the comprehensive concept of functions, building on students’ existing knowledge of linear and quadratic relations!",
+    "This course introduces students to both discrete and continuous functions, including detailed studies of trigonometric and exponential functions.",
+    "Students will learn to represent functions in various ways (numerically, algebraically, and graphically), and will solve complex problems involving real-world applications of these functions. The course also delves into inverse functions and enhancing skills in determining equivalent algebraic expressions.",
+    "Throughout the course, students are encouraged to reason mathematically and effectively communicate their thinking while solving multi-step problems. This program is designed to solidify foundational mathematical skills and prepare students for advanced studies in mathematics, science, engineering, and beyond."
+   ],
+   "discipline": "Mathematics",
+   "courseType": "University Preparation",
+   "prerequisite": "Principles of Mathematics, Grade 10, Academic"
+  },
+  {
+   "id": 4461,
+   "slug": "healthy-active-living-educationppl3o",
+   "code": "PPL3O",
+   "title": "Healthy Active Living Education",
+   "fullName": "Healthy Active Living Education,(PPL3O)",
+   "grade": "Grade 11",
+   "level": null,
+   "price": 600,
+   "image": "/courses/PPL3O.webp",
+   "description": [
+    "This course enables students to further develop the knowledge and skills they need to make healthy choices now and lead healthy, active lives in the future. Through participation in a wide range of physical activities and exposure to a broader range of activity settings, students enhance their movement competence, personal fitness, and confidence. Students also acquire an understanding of the factors and skills that contribute to healthy development and learn how their own well-being is affected by, and affects, the world around them. Students build their sense of self, learn to interact positively with others, and develop their ability to think critically and creatively.",
+    "Prerequisite: None"
+   ],
+   "prerequisite": "None"
+  },
+  {
+   "id": 3682,
+   "slug": "biology-grade-11-college-preparation-sbi3c",
+   "code": "SBI3C",
+   "title": "Biology",
+   "fullName": "Biology, Grade 11, College Preparation (SBI3C)",
+   "grade": "Grade 11",
+   "level": null,
+   "price": 600,
+   "image": "/courses/SBI3C.webp",
+   "description": [
+    "This course focuses on the processes that occur in biological systems. Students will learn concepts and theories as they conduct investigations in the areas of cellular biology, microbiology, genetics, the anatomy of mammals, and the structure of plants and their role in the natural environment. Emphasis will be placed on the practical application of concepts, and on the skills needed for further study in various branches of the life sciences and related fields.",
+    "Prerequisite: Science, Grade 10, Academic or Applied"
+   ],
+   "prerequisite": "Science, Grade 10, Academic or Applied"
+  },
+  {
+   "id": 3400,
+   "slug": "sbi3u-biology-grade-11",
+   "code": "SBI3U",
+   "title": "Biology",
+   "fullName": "SBI3U Biology (Grade 11)",
+   "grade": "Grade 11",
+   "level": null,
+   "price": 600,
+   "image": "/courses/SBI3U.webp",
+   "description": [
+    "Deepen your knowledge of biological systems with our advanced biology course, designed for students eager to explore the intricacies of life at various scales!",
+    "This course provides an in-depth study of key biological processes through both theoretical learning and practical investigation. You will delve into a range of fascinating topics including biodiversity, evolution, genetic processes, as well as the structure and function of animals, and the anatomy, growth, and function of plants.",
+    "The course emphasizes the theoretical aspects of these topics, providing a solid foundation for understanding complex biological phenomena. Additionally, it focuses on refining your scientific investigation skills, enabling you to conduct rigorous and meaningful experiments and research in various areas of biology.",
+    "This course is ideal for students looking to pursue further studies in biology, environmental science, or related fields, providing them with the necessary tools and knowledge to excel in academic and research settings."
+   ],
+   "discipline": "Science",
+   "courseType": "University Preparation",
+   "prerequisite": "Science, Grade 10, Academic"
+  },
+  {
+   "id": 3396,
+   "slug": "sch3u-chemistry-grade-11",
+   "code": "SCH3U",
+   "title": "Chemistry",
+   "fullName": "SCH3U Chemistry (Grade 11)",
+   "grade": "Grade 11",
+   "level": null,
+   "price": 600,
+   "image": "/courses/SCH3U.webp",
+   "description": [
+    "Enhance your chemistry knowledge with our advanced course, designed to deepen your understanding of chemical properties and reactions!",
+    "This course covers a broad range of topics including the properties of chemicals and chemical bonds, the dynamics of chemical reactions and the quantitative relationships within those reactions, solutions and solubility, as well as atmospheric chemistry and the behavior of gases.",
+    "Students will further develop their analytical skills as they explore both the qualitative and quantitative properties of matter. Additionally, the course addresses the societal and environmental impacts of common chemical reactions, providing a comprehensive view of chemistry’s role in the modern world.",
+    "This course is perfect for students looking to pursue further studies in chemistry or related fields, equipping them with the crucial skills and knowledge needed for academic and professional success in science."
+   ],
+   "discipline": "Science",
+   "courseType": "University Preparation",
+   "prerequisite": "Science, Grade 10, Academic"
+  },
+  {
+   "id": 3394,
+   "slug": "sph3u-physics-grade-11",
+   "code": "SPH3U",
+   "title": "Physics",
+   "fullName": "SPH3U Physics (Grade 11)",
+   "grade": "Grade 11",
+   "level": null,
+   "price": 600,
+   "image": "/courses/SPH3U.webp",
+   "description": [
+    "Dive into the foundational principles of physics with our course designed to enhance students’ understanding of this essential science!",
+    "In this course, students will explore key concepts in physics, focusing on kinematics with an emphasis on linear motion, various types of forces, energy transformations, and the properties of mechanical waves and sound. Additionally, the study of electricity and magnetism will provide a comprehensive view of these fundamental physical phenomena.",
+    "Students will actively enhance their scientific investigation skills by testing and applying laws of physics in practical experiments. This hands-on approach not only deepens understanding but also helps develop critical thinking and problem-solving abilities.",
+    "Moreover, the course addresses the significant interrelationships between physics and technology, examining how technological applications of physics influence society and the environment. This exploration aims to foster a responsible and informed perspective on the role of physics in the modern world, making it ideal for students interested in careers in science, engineering, and technology-related fields."
+   ],
+   "discipline": "Science",
+   "courseType": "University Preparation",
+   "prerequisite": "Science, Grade 10, Academic"
+  },
+  {
+   "id": 4463,
+   "slug": "technological-design-grade-11-university-college-preparationtdj3m",
+   "code": "TDJ3M",
+   "title": "Technological Design",
+   "fullName": "Technological Design, Grade 11 University/College Preparation,(TDJ3M)",
+   "grade": "Grade 11",
+   "level": null,
+   "price": 600,
+   "image": "/courses/TDJ3M.webp",
+   "description": [
+    "This course examines how technological design is influenced by human, environmental,",
+    "financial, and material requirements and resources. Students will research, design, build,",
+    "and assess solutions that meet specific human needs, using working drawings and other",
+    "communication methods to present their design ideas. They will develop an awareness",
+    "of environmental, societal, and cultural issues related to technological design, and will",
+    "explore career opportunities in the field, as well as the college and/or university program requirements for them.",
+    "Prerequisite: None"
+   ],
+   "prerequisite": "None"
+  },
+  {
+   "id": 4465,
+   "slug": "computer-engineering-technology-grade-11-university-preparationtej3m",
+   "code": "TEJ3M",
+   "title": "Computer Engineering Technology",
+   "fullName": "Computer Engineering Technology, Grade 11, University Preparation,(TEJ3M)",
+   "grade": "Grade 11",
+   "level": null,
+   "price": 600,
+   "image": "/courses/TEJ3M.webp",
+   "description": [
+    "This course examines computer systems and control of external devices. Students",
+    "will assemble computers and small networks by installing and configuring appropriate",
+    "hardware and software. Students will develop knowledge and skills in electronics,",
+    "robotics, programming, and networks, and will build systems that use computer programs",
+    "and interfaces to control and/or respond to external devices. Students will develop an",
+    "awareness of related environmental and societal issues, and will learn about college and",
+    "university programs leading to careers in computer technology.",
+    "Prerequisite: None"
+   ],
+   "prerequisite": "None"
+  },
+  {
+   "id": 3664,
+   "slug": "financial-accounting-principles-grade-12-university-college-preparation-bat4m",
+   "code": "BAT4M",
+   "title": "Financial Accounting Principles",
+   "fullName": "Financial Accounting Principles, Grade 12, University/College Preparation (BAT4M)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/BAT4M.webp",
+   "description": [
+    "This course introduces students to advanced accounting principles that will prepare them for",
+    "postsecondary studies in business. Students will learn about financial statements for various",
+    "forms of business ownership and how those statements are interpreted in making business",
+    "decisions.This course expands students’ knowledge of sources of financing, further develops",
+    "accounting methods for assets, and introduces accounting for partnerships and corporations.",
+    "Prerequisite: Financial Accounting Fundamentals, Grade 11, University/College Preparation"
+   ],
+   "prerequisite": "Financial Accounting Fundamentals, Grade 11, University/College Preparation"
+  },
+  {
+   "id": 3360,
+   "slug": "bbb4m-international-business-fundamentals-grade-12",
+   "code": "BBB4M",
+   "title": "International Business Fundamentals",
+   "fullName": "BBB4M International Business Fundamentals (Grade 12)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/BBB4M.webp",
+   "description": [
+    "Explore the dynamic world of international business with our course designed to highlight the crucial role of global trade in today’s economy!",
+    "This course delves into the factors that drive success in international markets and provides a comprehensive overview of the techniques and strategies used in marketing, distribution, and effective management of international business.",
+    "Students will gain valuable insights into the complexities of operating across borders and learn how to navigate the challenges and opportunities presented by global markets. This course is an excellent preparation for postsecondary studies in business fields such as international business, marketing, and management.",
+    "Prepare to broaden your perspective and equip yourself with the knowledge and skills needed to thrive in the global business arena!"
+   ],
+   "discipline": "Business Studies",
+   "courseType": "University/College Preparation",
+   "prerequisite": "None"
+  },
+  {
+   "id": 3369,
+   "slug": "boh4m-business-leadership-management-fundamentals-grade-12",
+   "code": "BOH4M",
+   "title": "Business Leadership: Management Fundamentals",
+   "fullName": "BOH4M Business Leadership: Management Fundamentals (Grade 12)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/BOH4M.webp",
+   "description": [
+    "Unlock your leadership potential with our dynamic business management course!",
+    "This program is designed to cultivate essential leadership skills crucial for the successful oversight of a business. Students will delve into the vital role of a leader, focusing on key areas such as decision making, managing group dynamics, addressing workplace stress and conflict, motivating employees, and strategic planning.",
+    "In addition to leadership foundations, the course places a strong emphasis on effective business communication, ethics, and social responsibility. These elements are critical in fostering a sustainable and ethical business environment. Whether you aim to lead a startup or manage a corporate team, this course will equip you with the insights and skills needed to excel in any business setting.",
+    "Join us to develop your ability to lead with confidence, integrity, and foresight in the complex world of business!"
+   ],
+   "discipline": "Business Studies",
+   "courseType": "University Preparation",
+   "prerequisite": "University/College Preparation"
+  },
+  {
+   "id": 3668,
+   "slug": "world-issues-a-geographic-analysis-grade-12-university-preparation-cgw4u",
+   "code": "CGW4U",
+   "title": "World Issues: A Geographic Analysis",
+   "fullName": "World Issues: A Geographic Analysis, Grade 12, University Preparation (CGW4U)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/CGW4U.webp",
+   "description": [
+    "In this course, students will address the challenge of creating a more sustainable and equitable world. They will explore issues involving a wide range of topics, including economic disparities, threats to the environment, globalization, human rights, and quality of life, and will analyse government policies, international agreements, and individual responsibilities relating to them. Students will apply the concepts of geographic thinking and the geographic inquiry process, including the use of spatial technologies, to investigate these complex issues and their impacts on natural and human communities around the world.",
+    "Prerequisite: Any university or university/college preparation course in Canadian and world studies, English, or social sciences and humanities"
+   ],
+   "prerequisite": "Any university or university/college preparation course in Canadian and world studies, English, or social sciences and humanities"
+  },
+  {
+   "id": 3666,
+   "slug": "analysing-current-economic-issues-grade-12-university-preparation-cia4u",
+   "code": "CIA4U",
+   "title": "Analysing Current Economic Issues",
+   "fullName": "Analysing Current Economic Issues, Grade 12, University Preparation (CIA4U)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/CIA4U.webp",
+   "description": [
+    "This course examines current Canadian and international economic issues, developments, policies, and practices from diverse perspectives. Students will explore the decisions that individuals and institutions, including governments, make in response to economic issues such as globalization, trade agreements, economic inequalities, regulation, and public spending. Students will apply the concepts of economic thinking and the economic inquiry process, as well as economic models and theories, to investigate, and develop informed opinions about, economic trade-offs, growth, and sustainability and related economic issues.",
+    "Prerequisite: Any university or university/college preparation course in Canadian and world studies, English, or social sciences and humanities"
+   ],
+   "prerequisite": "Any university or university/college preparation course in Canadian and world studies, English, or social sciences and humanities"
+  },
+  {
+   "id": 3672,
+   "slug": "english-grade-12-college-preparation-eng4c",
+   "code": "ENG4C",
+   "title": "English",
+   "fullName": "English, Grade 12, , College Preparation (ENG4C)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/ENG4C.webp",
+   "description": [
+    "This course emphasizes the consolidation of literacy, communication, and critical and creative thinking skills necessary for success in academic and daily life. Students will analyse a variety of informational and graphic texts, as well as literary texts from various countries and cultures, and create oral, written, and media texts in a variety of forms for practical and academic purposes. An important focus will be on using language with precision and clarity and developing greater control in writing. The course is intended to prepare students for college or the workplace.",
+    "Prerequisite: English, Grade 11, College Preparation"
+   ],
+   "prerequisite": "English, Grade 11, College Preparation"
+  },
+  {
+   "id": 3374,
+   "slug": "eng4u-english-grade-12",
+   "code": "ENG4U",
+   "title": "English",
+   "fullName": "ENG4U English (Grade 12)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/ENG4U.webp",
+   "description": [
+    "English, Grade 12, University (ENG4U). Students will analyse a range of challenging literary texts from various periods, countries, and cultures; interpret and evaluate informational and graphic texts; and create oral, written, and media texts in a variety of forms."
+   ]
+  },
+  {
+   "id": 3344,
+   "slug": "ewc4u-the-writers-craft-grade-12",
+   "code": "EWC4U",
+   "title": "The Writer’s Craft",
+   "fullName": "EWC4U The Writer’s Craft (Grade 12)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/EWC4U.webp",
+   "description": [
+    "Enhance your writing prowess with our dedicated writing craft course, designed for aspiring writers seeking to elevate their skills!",
+    "This course focuses on deepening your understanding of what makes writing effective. Students will analyze exemplary works to dissect the elements of successful writing and employ a workshop approach to create a diverse portfolio of their own pieces.",
+    "Throughout the course, participants will learn the specialized techniques required for various forms of writing and discover practical strategies to refine and improve their writing quality. A significant component of this course involves completing a major paper as part of a creative or analytical independent study project, which allows students to apply their learned skills in a substantial piece of writing.",
+    "Additionally, students will explore potential opportunities for publication and delve into the various career paths available in writing. This course is ideal for anyone passionate about writing and looking to pursue a future in writing professionally or creatively."
+   ],
+   "discipline": "English",
+   "courseType": "University Preparation",
+   "prerequisite": "English, Grade 11, University Preparation"
+  },
+  {
+   "id": 3661,
+   "slug": "core-french-grade-12-open-fsf4o",
+   "code": "FSF4O",
+   "title": "Core French",
+   "fullName": "Core French, Grade 12, Open (FSF4O)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/FSF4O.webp",
+   "description": [
+    "This course provides a variety of opportunities for students to speak and interact in French. Students will develop their listening, speaking, reading, and writing skills, use language-learning strategies in a variety of real-life situations and personally relevant contexts, and develop their creative and critical thinking skills through responding to and interacting with a variety of oral and written texts. They will also broaden their understanding and appreciation of diverse French-speaking communities, and will develop skills necessary for lifelong language learning.",
+    "Prerequisite: Core French, Grade 11, University Preparation or Open"
+   ],
+   "prerequisite": "Core French, Grade 11, University Preparation or Open"
+  },
+  {
+   "id": 3352,
+   "slug": "hfa4u-nutrition-and-health-grade-12",
+   "code": "HFA4U",
+   "title": "Nutrition and Health",
+   "fullName": "HFA4U Nutrition and Health (Grade 12)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/HFA4U.webp",
+   "description": [
+    "Delve into the vital connections between diet, energy balance, and overall nutritional well-being in our comprehensive nutrition course!",
+    "This course explores the diverse nutritional requirements of individuals at various life stages and the critical role of nutrition in maintaining health and preventing disease. Students will assess current nutrition-related trends and learn how their food choices can contribute to food security and environmental sustainability.",
+    "Throughout the course, students will enhance their understanding of healthy eating principles, broaden their skills in food preparation, and develop their social science research abilities by examining various issues related to nutrition and health.",
+    "Ideal for students interested in gaining a deeper insight into the impacts of nutrition on personal and community health, this course equips participants with the knowledge and skills to make informed decisions about dietary habits and health practices."
+   ],
+   "discipline": "Social Sciences and Humanities",
+   "courseType": "University Preparation",
+   "prerequisite": "Any university or university/college preparation course in social sciences and humanities, English, or Canadian and world studies"
+  },
+  {
+   "id": 3363,
+   "slug": "hhs4u-families-in-canada-grade-12",
+   "code": "HHS4U",
+   "title": "Families in Canada",
+   "fullName": "HHS4U Families in Canada (Grade 12)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/HHS4U.webp",
+   "description": [
+    "Dive into the study of human relationships and family dynamics with our insightful course that leverages sociological, psychological, and anthropological theories and research!",
+    "This course provides students with a comprehensive understanding of individual development, intimate relationships, and family and parent-child interactions. It focuses on the diverse issues and challenges that individuals and families face in Canada’s multicultural society.",
+    "Students will acquire analytical tools to evaluate the factors affecting families and critically assess policies and practices that support families within the Canadian context. Additionally, the course equips students with the necessary investigative skills to conduct detailed research and effectively communicate their findings on topics related to individuals, intimate relationships, and parent-child relationships.",
+    "Ideal for students aiming to understand and influence the evolving needs of families and relationships in contemporary society, this course prepares you to contribute meaningfully to community and policy discussions."
+   ],
+   "discipline": "Social Sciences and Humanities",
+   "courseType": "University Preparation",
+   "prerequisite": "Any university or university/college preparation course in social sciences and humanities, English, or Canadian and world studies"
+  },
+  {
+   "id": 3346,
+   "slug": "hnb4m-the-world-of-fashion-grade-12",
+   "code": "HNB4M",
+   "title": "The World of Fashion",
+   "fullName": "HNB4M The World of Fashion (Grade 12)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/HNB4M.webp",
+   "description": [
+    "Step into the vibrant world of fashion with our comprehensive fashion course designed for creative and aspiring designers!",
+    "This course provides students the opportunity to master the art of fashion design using a variety of tools, techniques, and technologies, honing their practical skills in creating stylish, innovative fashion products.",
+    "Students will explore the multifaceted nature of the global fashion industry, including the demands of specialized markets and the significance of fiber and fabric production and care. Additionally, the course delves into the social and historical influences that shape fashion trends and practices.",
+    "Throughout the course, students will enhance their research skills by investigating various aspects of the fashion world, gaining a deeper understanding of fashion’s dynamic role in culture and society. This course is perfect for students looking to forge a path in fashion design, merchandising, or management, offering them a foundation in essential industry knowledge and design expertise."
+   ],
+   "discipline": "Social Sciences and Humanities",
+   "courseType": "University/College Preparation",
+   "prerequisite": "Any university, college, or university/college preparation course in social sciences and humanities, English, or Canadian and world studies"
+  },
+  {
+   "id": 3367,
+   "slug": "hsb4u-challenge-and-change-in-society-grade-12",
+   "code": "HSB4U",
+   "title": "Challenge and Change in Society",
+   "fullName": "HSB4U Challenge and Change in Society (Grade 12)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/HSB4U.webp",
+   "description": [
+    "Dive into the dynamics of societal transformation with our engaging course on social change!",
+    "This program focuses on applying social science theories, perspectives, and methodologies to understand and explain shifts in knowledge, attitudes, beliefs, and behaviors and their effects on society. Students will critically examine the mechanisms of cultural, social, and behavioral evolution across time.",
+    "Throughout the course, participants will engage with the thoughts of renowned social theorists and apply these insights to dissect the causes of and reactions to contemporary challenges, such as technological advancements, deviance, and global inequalities. Additionally, the course will explore practical applications of social science research methods to investigate and analyze social change effectively.",
+    "Ideal for students keen on understanding the forces that shape societies, this course prepares you to address and analyze complex social issues in an informed and nuanced manner."
+   ],
+   "discipline": "Social Sciences and Humanities",
+   "courseType": "University Preparation",
+   "prerequisite": "Any university or university/college preparation course in social sciences and humanities, English, or Canadian and world studies"
+  },
+  {
+   "id": 3365,
+   "slug": "ics4u-computer-science-grade-12",
+   "code": "ICS4U",
+   "title": "Computer Science",
+   "fullName": "ICS4U Computer Science (Grade 12)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/ICS4U.webp",
+   "description": [
+    "Elevate your computer science expertise with our advanced course designed to enhance your programming skills and industry knowledge!",
+    "In this course, students will utilize modular design principles to develop complex and meticulously documented software, adhering to professional standards. Collaborating in teams, you will take on the challenge of managing substantial software development projects from the initial planning stages to the final review.",
+    "The curriculum also includes a critical analysis of algorithms to determine their efficiency and effectiveness. Beyond technical skills, the course addresses vital ethical considerations in computing, while also exploring environmental impacts, emerging technologies, current research areas, and potential career paths in computer science.",
+    "Ideal for students looking to deepen their understanding and proficiency in computer science, this course prepares you for advanced studies or careers in this dynamic and rapidly evolving field."
+   ],
+   "discipline": "Computer Studies",
+   "courseType": "University Preparation",
+   "prerequisite": "Introduction to Computer Science, Grade 11, University Preparation"
+  },
+  {
+   "id": 3356,
+   "slug": "lkmdu-mandarin-grade-12",
+   "code": "LKMDU",
+   "title": "Mandarin",
+   "fullName": "LKMDU Mandarin (Grade 12)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/LKMDU.webp",
+   "description": [
+    "Enhance your Mandarin language skills with our immersive course designed for extended interaction and communication!",
+    "This course offers students the opportunity to deepen their proficiency in listening, speaking, reading, and writing Mandarin through engaging with a wide range of oral and written texts. These include both complex authentic texts and thoughtfully adapted materials that challenge and expand linguistic capabilities.",
+    "As you refine your language skills, you will also develop your creative and critical thinking abilities. The course provides a broader understanding and appreciation of the diverse communities where Mandarin is spoken, enriching your cultural insights. Additionally, students will acquire valuable strategies and skills that are essential for lifelong language learning.",
+    "This course is ideal for students seeking to strengthen their Mandarin in social and academic contexts, preparing them for advanced studies or professional opportunities where Mandarin is utilized."
+   ],
+   "discipline": "Classical Studies and International Languages",
+   "courseType": "University Preparation",
+   "prerequisite": "Level 2, Open (LKMCO)"
+  },
+  {
+   "id": 3674,
+   "slug": "foundations-for-college-mathematics-college-preparation-map4c",
+   "code": "MAP4C",
+   "title": "Foundations for College Mathematics",
+   "fullName": "Foundations for College Mathematics, College Preparation (MAP4C)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/MAP4C.webp",
+   "description": [
+    "This course enables students to broaden their understanding of real-world applications of mathematics. Students will analyse data using statistical methods; solve problems involving applications of geometry and trigonometry; solve financial problems connected with annuities, budgets, and renting or owning accommodation; simplify expressions; and solve equations. Students will reason mathematically and communicate their thinking as they solve multi-step problems. This course prepares students for college programs in areas such as business, health sciences, and human services, and for certain skilled trades.",
+    "Prerequisite: Foundations for College Mathematics, Grade 11, College Preparation, or Functions and Applications, Grade 11, University/College Preparation"
+   ],
+   "prerequisite": "Foundations for College Mathematics, Grade 11, College Preparation, or Functions and Applications, Grade 11, University/College Preparation"
+  },
+  {
+   "id": 3380,
+   "slug": "mcv4u-calculus-and-vectors-grade-12",
+   "code": "MCV4U",
+   "title": "Calculus And Vectors",
+   "fullName": "MCV4U Calculus And Vectors (Grade 12)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/MCV4U.webp",
+   "description": [
+    "Enhance your mathematical prowess with our advanced calculus and vectors course, designed to deepen your understanding of functions and rates of change!",
+    "Building on your prior experience, this course introduces complex problem-solving involving geometric and algebraic representations of vectors, as well as lines and planes in three-dimensional space. You will expand your knowledge of rates of change by exploring the derivatives of various functions including polynomial, sinusoidal, exponential, rational, and radical functions.",
+    "The course emphasizes the application of these advanced mathematical concepts to model real-world scenarios, equipping you with the skills necessary to tackle challenges in science, engineering, economics, and certain business sectors. Additionally, students will hone their mathematical processes, preparing them for success in further senior mathematics studies.",
+    "Ideal for students aiming for careers that require university-level calculus, linear algebra, or physics, this course sets a strong foundation for professional and academic success in a range of technical fields."
+   ],
+   "discipline": "Mathematics",
+   "courseType": "University Preparation"
+  },
+  {
+   "id": 3402,
+   "slug": "mdm4u-mathematics-of-data-management-grade-12",
+   "code": "MDM4U",
+   "title": "Mathematics Of Data Management",
+   "fullName": "MDM4U Mathematics Of Data Management (Grade 12)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/MDM4U.webp",
+   "description": [
+    "Expand your mathematical expertise with our course focused on data management!",
+    "This course enhances students’ understanding of mathematics in the context of managing and analyzing large sets of data. Students will learn to organize information efficiently and apply statistical methods to solve problems involving probability and statistics.",
+    "The course features a culminating investigation that allows students to integrate and apply their statistical knowledge and skills in practical scenarios. Additionally, students will continue to refine the mathematical processes critical for success in advanced mathematics studies.",
+    "This course is especially beneficial for students aiming to pursue university programs in business, social sciences, or humanities, providing them with the quantitative skills needed to excel in their academic and professional careers."
+   ],
+   "discipline": "Mathematics",
+   "courseType": "University Preparation",
+   "prerequisite": "Functions, Grade 11, University Preparation, or Functions and Applications, Grade 11, University/College Preparation"
+  },
+  {
+   "id": 3378,
+   "slug": "mhf4u-advanced-functions-grade-12",
+   "code": "MHF4U",
+   "title": "Advanced Functions",
+   "fullName": "MHF4U Advanced Functions (Grade 12)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/MHF4U.webp",
+   "description": [
+    "Take your understanding of mathematical functions to the next level with our advanced functions course!",
+    "In this engaging and comprehensive class, students will explore the intricacies of polynomial, rational, logarithmic, and trigonometric functions. You’ll develop skills in combining functions and deepen your comprehension of rates of change, preparing you for more complex mathematical challenges.",
+    "Throughout the course, you will refine your mathematical processes, crucial for excelling in senior-level mathematics. Whether you are preparing for university courses in Calculus and Vectors, or aiming to solidify your mathematical foundation before pursuing various university programs, this course provides the tools and insights needed to advance your mathematical capabilities.",
+    "Join us to enhance your analytical skills and prepare for success in higher education and beyond!"
+   ],
+   "discipline": "Mathematics",
+   "courseType": "University Preparation",
+   "prerequisite": "Functions, Grade 11, University Preparation, or Mathematics for College Technology, Grade 12, College Preparation"
+  },
+  {
+   "id": 3350,
+   "slug": "olc4o-ontario-secondary-school-literacy-course-grade-12",
+   "code": "OLC4O",
+   "title": "Ontario Secondary School Literacy Course",
+   "fullName": "OLC4O Ontario Secondary School Literacy Course (Grade 12)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/OLC4O.webp",
+   "description": [
+    "Prepare for the Ontario Secondary School Literacy Test (OSSLT) with our targeted literacy course!",
+    "This course is specifically designed to help students acquire and demonstrate the cross-curricular literacy skills assessed by the OSSLT, fulfilling the provincial literacy requirement for graduation.",
+    "Students will engage with a diverse array of texts including informational, narrative, and graphic formats. They will develop their writing skills across different styles such as summaries, informational paragraphs, opinion pieces, and news reports. Additionally, students will create and maintain a portfolio that records their reading experiences and showcases their writing samples.",
+    "This course is ideal for students looking to enhance their literacy skills systematically and achieve success in the OSSLT, setting a solid foundation for further academic achievement and effective communication."
+   ],
+   "discipline": "English",
+   "courseType": "University Preparation"
+  },
+  {
+   "id": 3388,
+   "slug": "sbi4u-biology-grade-12",
+   "code": "SBI4U",
+   "title": "Biology",
+   "fullName": "SBI4U Biology (Grade 12)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/SBI4U.webp",
+   "description": [
+    "Embark on a journey into the fascinating world of biological systems with our specialized biology course!",
+    "This class offers students an in-depth exploration of core biological concepts and processes. Engage with critical areas of study including biochemistry, metabolic processes, molecular genetics, homeostasis, and population dynamics through both theoretical learning and practical investigations.",
+    "The course emphasizes the acquisition of detailed knowledge and the refinement of critical skills essential for advanced studies in the life sciences and related fields. Whether you’re aiming to pursue a career in biology or a related discipline, this course will equip you with the expertise and analytical abilities necessary for your academic and professional future.",
+    "Join us to discover the complexities of life at a molecular level and beyond, enhancing your understanding and appreciation of the living world!"
+   ],
+   "discipline": "Science",
+   "courseType": "University Preparation",
+   "prerequisite": "Grade 11 Biology, University Preparation"
+  },
+  {
+   "id": 3670,
+   "slug": "chemistry-grade-12-college-preparation-sch4c",
+   "code": "SCH4C",
+   "title": "Chemistry",
+   "fullName": "Chemistry, Grade 12, College Preparation (SCH4C)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/SCH4C.webp",
+   "description": [
+    "This course enables students to develop an understanding of chemistry through the study of matter and qualitative analysis, organic chemistry, electrochemistry, chemical calculations, and chemistry as it relates to the quality of the environment. Students will use a variety of laboratory techniques, develop skills in data collection and scientific analysis, and communicate scientific information using appropriate terminology. Emphasis will be placed on the role of chemistry in daily life and the effects of technological applications and processes on society and the environment.",
+    "Prerequisite: Science, Grade 10, Academic or Applied"
+   ],
+   "prerequisite": "Science, Grade 10, Academic or Applied"
+  },
+  {
+   "id": 3384,
+   "slug": "sch4u-chemistry-grade-12",
+   "code": "SCH4U",
+   "title": "Chemistry",
+   "fullName": "SCH4U Chemistry (Grade 12)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/SCH4U.webp",
+   "description": [
+    "Advance your knowledge of chemistry with our in-depth course designed to explore the complex world of chemical reactions and substances!",
+    "This course allows students to delve into organic chemistry and gain a comprehensive understanding of the structure and properties of matter, energy changes, reaction rates, chemical equilibrium, and electrochemistry.",
+    "Through targeted investigations and problem-solving exercises, students will sharpen their analytical skills and enhance their capability to communicate scientific concepts effectively. The curriculum emphasizes the practical relevance of chemistry in daily life and encourages students to assess the environmental impacts of chemical technologies.",
+    "Perfect for students aiming to pursue studies or careers in science and related fields, this course equips you with the insights and skills needed to understand and apply chemistry principles in real-world contexts."
+   ],
+   "discipline": "Science",
+   "courseType": "University Preparation",
+   "prerequisite": "Chemistry, Grade 11, University Preparation"
+  },
+  {
+   "id": 3383,
+   "slug": "sph4u-physics-grade-12",
+   "code": "SPH4U",
+   "title": "Physics",
+   "fullName": "SPH4U Physics (Grade 12)",
+   "grade": "Grade 12",
+   "level": null,
+   "price": 600,
+   "image": "/courses/SPH4U.webp",
+   "description": [
+    "Elevate your understanding of physics with our advanced course designed to deepen your grasp of fundamental concepts and theories!",
+    "This course allows students to continue exploring the intricacies of energy transformations and the forces influencing motion. Dive into the study of electrical, gravitational, and magnetic fields, along with electromagnetic radiation.",
+    "Additionally, students will investigate the wave nature of light, delve into the principles of quantum mechanics, and explore the theories of special relativity. The course emphasizes the development of scientific investigation skills, teaching students to analyze data both qualitatively and quantitatively related to various physics concepts and principles.",
+    "Students will also examine the significant impact of physics-based technological applications on society and the environment, preparing them for thoughtful engagement with contemporary scientific challenges. This course is ideal for students passionate about physics and interested in its practical applications in the modern world."
+   ],
+   "discipline": "Science",
+   "courseType": "University Preparation",
+   "prerequisite": "Physics, Grade 11, University Preparation"
+  },
+  {
+   "id": 3305,
+   "slug": "eslao-english-as-a-second-language-level-1",
+   "code": "ESLAO",
+   "title": "English as a Second Language",
+   "fullName": "ESLAO English as a Second Language (Level 1)",
+   "grade": "ESL",
+   "level": 1,
+   "price": 600,
+   "image": "/courses/ESLAO.webp",
+   "description": [
+    "Welcome to ESL Level 1, an introductory English language course tailored for students who are building on their previous education and language experience!",
+    "This course is designed to help students transition smoothly into their new environment by introducing them to the English language and aiding them in understanding the diverse cultural landscape of Canada.",
+    "Students will develop basic English language skills in listening, speaking, reading, and writing for everyday communication and essential academic functions. The course emphasizes practical language use, where students will engage in short conversations using basic English structures and simple sentence patterns, read short adapted texts, and write phrases and short sentences suitable for daily interactions.",
+    "Additionally, this course equips students with the necessary knowledge and skills to begin adapting to their new lives in Canada, providing a supportive and inclusive learning environment. Ideal for newcomers to the English language, this course sets a strong foundation for future English learning and successful integration into Canadian society."
+   ],
+   "discipline": "English as a Second Language and English Literacy Development",
+   "courseType": "Open",
+   "prerequisite": "None"
+  },
+  {
+   "id": 3303,
+   "slug": "eslbo-english-as-second-language-level-2",
+   "code": "ESLBO",
+   "title": "English as Second Language",
+   "fullName": "ESLBO English as Second Language (Level 2)",
+   "grade": "ESL",
+   "level": 2,
+   "price": 600,
+   "image": "/courses/ESLBO.webp",
+   "description": [
+    "Progress in your English language journey with ESL Level 2, a course designed to extend your listening, speaking, reading, and writing skills for both everyday and academic purposes!",
+    "This course builds on the foundations established in ESL Level 1, encouraging students to participate in structured conversations on a variety of familiar and new topics.",
+    "Students will explore a diverse array of texts specifically designed or adapted for English language learners, which will help in expanding their understanding of English grammatical structures and sentence patterns. Additionally, the course focuses on developing students’ writing skills, guiding them to link sentences effectively to compose cohesive paragraphs.",
+    "Beyond language skills, this course supports students in their ongoing adaptation to the Ontario school system, enhancing their awareness of the cultural diversity within their new province and country. Ideal for those looking to deepen their proficiency in English, ESL Level 2 provides essential skills and knowledge to thrive in both social and academic settings."
+   ],
+   "discipline": "English as a Second Language and English Literacy Development",
+   "courseType": "Open",
+   "prerequisite": "None"
+  },
+  {
+   "id": 3301,
+   "slug": "eslco-english-as-a-second-language-level-3",
+   "code": "ESLCO",
+   "title": "English as a Second Language",
+   "fullName": "ESLCO English as a Second Language (Level 3)",
+   "grade": "ESL",
+   "level": 3,
+   "price": 600,
+   "image": "/courses/ESLCO.webp",
+   "description": [
+    "Continue advancing your English proficiency with ESL Level 3, a course designed to further enhance your skills in listening, speaking, reading, and writing for a range of everyday and academic purposes!",
+    "Building upon previous levels, this course encourages students to engage actively in their learning through short oral presentations in the classroom, reading a diverse selection of adapted and original English texts, and writing using various text forms.",
+    "Students will also focus on expanding their academic vocabulary and enhancing their study skills, both crucial for a smooth transition into the mainstream school program. Additionally, ESL Level 3 introduces students to the rights and responsibilities associated with Canadian citizenship and engages them with a variety of current issues in Canada.",
+    "Ideal for students looking to deepen their engagement with the English language and Canadian culture, this course provides essential tools and insights that support both academic success and cultural integration."
+   ],
+   "discipline": "English as a Second Language and English Literacy Development",
+   "courseType": "Open",
+   "prerequisite": "None"
+  },
+  {
+   "id": 3297,
+   "slug": "esldo-english-as-a-second-language-level-4",
+   "code": "ESLDO",
+   "title": "English as a Second Language",
+   "fullName": "ESLDO English as a Second Language (Level 4)",
+   "grade": "ESL",
+   "level": 4,
+   "price": 600,
+   "image": "/courses/ESLDO.webp",
+   "description": [
+    "Advance your English proficiency to new heights with ESL Level 4, a course designed to prepare students for full participation in Canadian society and academic environments with increasing fluency and accuracy!",
+    "This level focuses on enhancing English skills in classroom settings and everyday social interactions, enabling students to engage as informed citizens.",
+    "In this course, students will sharpen their oral presentation skills and further develop their reading and writing abilities, which are essential for success across all school subjects. Listening and speaking skills will be expanded through active participation in discussions and seminars. Students will also study and interpret a variety of grade-level texts, craft narratives, articles, and summaries, and critically respond to diverse print and media texts.",
+    "ESL Level 4 is perfect for students nearing proficiency, aiming to refine their command of English in preparation for mainstream academic challenges and active civic participation. This course not only bolsters linguistic ability but also enhances understanding of Canadian cultural and social norms."
+   ],
+   "discipline": "English as a Second Language and English Literacy Development",
+   "courseType": "Open",
+   "prerequisite": "None"
+  }
+ ],
+ "fees": [
+  {
+   "id": 3372,
+   "slug": "registration-form-online",
+   "name": "Registration Form Online",
+   "price": 10,
+   "description": "Google Form The application fee is required prior to receiving your online application package. Thank you for applying to Everest Academy Private School Everest Academy Private School Registration Form – Domestic Student"
+  },
+  {
+   "id": 3290,
+   "slug": "international-students-course-grade-9-12",
+   "name": "International Students Course (Grade 9-12)",
+   "price": 700,
+   "description": "International Students Course (Grade 9-12) OSSD (Ontario Secondary School Diploma) –Everest Academy Everest Academy welcomes international students to register. As a private school, we are dedicated to nurturing the next generation of leaders. Since 2017, our focus on high-quality education, combined with high school credit courses and virtual high school options, ensures every student is equipped to succeed in life. We want to extend an invitation to every one of you to join our diverse class of international students. Be one of the many people who want to study higher education at prestigious North American universities. Everest Academy helps you plan, get ready, and get the right resources to reach your goals! Sign up right away and send in your application. Take the first step toward a remarkable journey leading you to a prestigious university as a scholar!"
+  },
+  {
+   "id": 3282,
+   "slug": "registration-fees-for-full-time-students-course-grade-9-12",
+   "name": "Registration fees for Full-Time Students Course (Grade 9-12)",
+   "price": 600,
+   "description": "Registration fees for Full-Time Students’ Course (Grade 9-12) OSSD (Ontario Secondary School Diploma) –Everest Academy Everest Academy welcomes international students to register. As a private school, we are dedicated to nurturing the next generation of leaders. Since 2017, our focus on high-quality education, combined with high school credit courses and virtual high school options, ensures every student is equipped to succeed in life. We want to extend an invitation to every one of you to join our diverse class of international students. Be one of the many people who want to study higher education at prestigious North American universities. Everest Academy helps you plan, get ready, and get the right resources to reach your goals! Sign up right away and send in your application. Take the first step toward a remarkable journey leading you to a prestigious university as a scholar!"
+  }
+ ]
+}

@@ -1,0 +1,595 @@
+// Everest school management schema.
+// Everything a school owns carries schoolId so several schools can share one install.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  SUPER_ADMIN // owns every school, manages admins and roles
+  ADMIN // runs one school
+  STAFF // office staff with a custom StaffRole
+  TEACHER
+  ACCOUNTANT
+  STUDENT
+  PARENT
+}
+
+enum StudentStatus {
+  PENDING // applied online, not yet approved
+  ACTIVE
+  INACTIVE
+  GRADUATED
+  TRANSFERRED
+}
+
+enum InvoiceStatus {
+  UNPAID
+  PARTIAL
+  PAID
+  CANCELLED
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  EXCUSED
+}
+
+enum InquiryStatus {
+  NEW
+  IN_PROGRESS
+  CLOSED
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  role         UserRole
+  passwordHash String?
+  // Password hash carried over from WordPress; checked once, then replaced by passwordHash.
+  legacyHash   String?
+  legacyWpId   Int?      @unique
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  staff     Staff[]
+  students  Student[] @relation("StudentUser")
+  children  Student[] @relation("ParentUser")
+  auditLogs AuditLog[]
+}
+
+model School {
+  id               Int      @id @default(autoincrement())
+  name             String
+  phone            String?
+  email            String?
+  address          String?
+  isActive         Boolean  @default(true)
+  admissionPrefix  String   @default("")
+  enrollmentPrefix String   @default("")
+  numberPadding    Int      @default(6)
+  lastAdmissionNo  Int      @default(0)
+  lastEnrollmentNo Int      @default(0)
+  lastInvoiceNo    Int      @default(0)
+  lastReceiptNo    Int      @default(0)
+  createdAt        DateTime @default(now())
+
+  classes    SchoolClass[]
+  staffRoles StaffRole[]
+  staff      Staff[]
+  students   Student[]
+  feeTypes   FeeType[]
+  exams      Exam[]
+  notices    Notice[]
+  inquiries  Inquiry[]
+  events     Event[]
+  expenses   Expense[]
+  payments   PaymentSetting?
+}
+
+model AcademicSession {
+  id        Int      @id @default(autoincrement())
+  label     String
+  startDate DateTime @db.Date
+  endDate   DateTime @db.Date
+  isCurrent Boolean  @default(false)
+
+  students Student[]
+  subjects Subject[]
+}
+
+model SchoolClass {
+  id       Int    @id @default(autoincrement())
+  schoolId Int
+  label    String
+  sort     Int    @default(0)
+
+  school   School    @relation(fields: [schoolId], references: [id])
+  sections Section[]
+  subjects Subject[]
+  feeTypes FeeType[]
+
+  @@index([schoolId])
+}
+
+model Section {
+  id      Int    @id @default(autoincrement())
+  classId Int
+  label   String
+
+  schoolClass SchoolClass @relation(fields: [classId], references: [id])
+  students    Student[]
+  routines    Routine[]
+
+  @@index([classId])
+}
+
+model Subject {
+  id        Int     @id @default(autoincrement())
+  classId   Int
+  sessionId Int?
+  label     String
+  code      String?
+  type      String?
+
+  schoolClass SchoolClass       @relation(fields: [classId], references: [id])
+  session     AcademicSession?  @relation(fields: [sessionId], references: [id])
+  teachers    TeacherSubject[]
+  students    StudentSubject[]
+  routines    Routine[]
+  attendance  Attendance[]
+  homework    Homework[]
+  materials   StudyMaterial[]
+  examPapers  ExamPaper[]
+
+  @@index([classId])
+}
+
+model StaffRole {
+  id          Int      @id @default(autoincrement())
+  schoolId    Int
+  name        String
+  permissions String[]
+
+  school School  @relation(fields: [schoolId], references: [id])
+  staff  Staff[]
+
+  @@index([schoolId])
+}
+
+model Staff {
+  id            Int       @id @default(autoincrement())
+  schoolId      Int
+  userId        String?
+  staffRoleId   Int?
+  name          String
+  gender        String?
+  dob           DateTime? @db.Date
+  phone         String?
+  email         String?
+  address       String?
+  designation   String?
+  qualification String?
+  salary        Decimal?  @db.Decimal(12, 2)
+  joiningDate   DateTime? @db.Date
+  note          String?
+  isActive      Boolean   @default(true)
+  legacyId      Int?
+  createdAt     DateTime  @default(now())
+
+  school    School           @relation(fields: [schoolId], references: [id])
+  user      User?            @relation(fields: [userId], references: [id])
+  staffRole StaffRole?       @relation(fields: [staffRoleId], references: [id])
+  subjects  TeacherSubject[]
+  routines  Routine[]
+
+  @@index([schoolId])
+  @@index([userId])
+}
+
+model TeacherSubject {
+  staffId   Int
+  subjectId Int
+
+  staff   Staff   @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@id([staffId, subjectId])
+}
+
+// One row per student per session, as in the old system. The same person in two
+// sessions is two rows that share userId once an account exists.
+model Student {
+  id               Int           @id @default(autoincrement())
+  schoolId         Int
+  sessionId        Int
+  sectionId        Int?
+  userId           String?
+  parentUserId     String?
+  status           StudentStatus @default(ACTIVE)
+  enrollmentNumber String?
+  admissionNumber  String?
+  rollNumber       String?
+  name             String
+  gender           String?
+  dob              DateTime?     @db.Date
+  phone            String?
+  email            String?
+  address          String?
+  city             String?
+  state            String?
+  country          String?
+  admissionDate    DateTime?     @db.Date
+  studentType      String?
+  religion         String?
+  bloodGroup       String?
+  motherTongue     String?
+  idNumber         String?
+  fatherName       String?
+  fatherPhone      String?
+  fatherOccupation String?
+  motherName       String?
+  motherPhone      String?
+  motherOccupation String?
+  previousSchool   String?
+  previousClass    String?
+  heardFrom        String?
+  note             String?
+  appliedOnline    Boolean       @default(false)
+  legacyId         Int?          @unique
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  school     School           @relation(fields: [schoolId], references: [id])
+  session    AcademicSession  @relation(fields: [sessionId], references: [id])
+  section    Section?         @relation(fields: [sectionId], references: [id])
+  user       User?            @relation("StudentUser", fields: [userId], references: [id])
+  parent     User?            @relation("ParentUser", fields: [parentUserId], references: [id])
+  subjects   StudentSubject[]
+  fees       StudentFee[]
+  invoices   Invoice[]
+  payments   Payment[]
+  attendance Attendance[]
+  results    ExamResult[]
+  documents  Document[]
+  homework   HomeworkSubmission[]
+
+  @@index([schoolId, sessionId])
+  @@index([userId])
+  @@index([parentUserId])
+}
+
+model StudentSubject {
+  studentId Int
+  subjectId Int
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@id([studentId, subjectId])
+}
+
+// Private files (ID, transcripts). Stored outside the public web folder and served only to authorised users.
+model Document {
+  id         Int      @id @default(autoincrement())
+  studentId  Int
+  kind       String
+  fileName   String
+  storedPath String
+  mimeType   String
+  size       Int
+  uploadedAt DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([studentId])
+}
+
+model FeeType {
+  id                Int     @id @default(autoincrement())
+  schoolId          Int
+  classId           Int?
+  label             String
+  amount            Decimal @db.Decimal(12, 2)
+  period            String  @default("one-time")
+  activeOnAdmission Boolean @default(true)
+
+  school      School       @relation(fields: [schoolId], references: [id])
+  schoolClass SchoolClass? @relation(fields: [classId], references: [id])
+
+  @@index([schoolId])
+}
+
+model StudentFee {
+  id        Int     @id @default(autoincrement())
+  studentId Int
+  label     String
+  amount    Decimal @db.Decimal(12, 2)
+  period    String  @default("one-time")
+  sort      Int     @default(0)
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([studentId])
+}
+
+model Invoice {
+  id          Int           @id @default(autoincrement())
+  studentId   Int
+  number      String
+  label       String
+  description String?
+  amount      Decimal       @db.Decimal(12, 2)
+  discount    Decimal       @default(0) @db.Decimal(12, 2)
+  dateIssued  DateTime      @db.Date
+  dueDate     DateTime?     @db.Date
+  status      InvoiceStatus @default(UNPAID)
+  legacyId    Int?          @unique
+  // Unguessable token for the public "pay this invoice" link.
+  payToken    String?       @unique
+  createdAt   DateTime      @default(now())
+
+  student  Student   @relation(fields: [studentId], references: [id])
+  payments Payment[]
+
+  @@index([studentId])
+  @@index([status])
+}
+
+model Payment {
+  id            Int      @id @default(autoincrement())
+  invoiceId     Int
+  studentId     Int
+  receiptNumber String
+  amount        Decimal  @db.Decimal(12, 2)
+  method        String
+  transactionId String?
+  // Stripe payment intent or PayPal capture id. Unique, so the same online payment is never recorded twice.
+  gatewayRef    String?  @unique
+  note          String?
+  paidAt        DateTime @default(now())
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id])
+  student Student @relation(fields: [studentId], references: [id])
+
+  @@index([invoiceId])
+}
+
+model Expense {
+  id       Int      @id @default(autoincrement())
+  schoolId Int
+  label    String
+  category String?
+  amount   Decimal  @db.Decimal(12, 2)
+  date     DateTime @db.Date
+  note     String?
+
+  school School @relation(fields: [schoolId], references: [id])
+
+  @@index([schoolId])
+}
+
+model Routine {
+  id        Int     @id @default(autoincrement())
+  sectionId Int
+  subjectId Int
+  staffId   Int?
+  day       Int // 1 = Monday … 7 = Sunday
+  startTime String
+  endTime   String
+  room      String?
+
+  section Section @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  staff   Staff?  @relation(fields: [staffId], references: [id])
+
+  @@index([sectionId])
+}
+
+model Attendance {
+  id        Int              @id @default(autoincrement())
+  studentId Int
+  subjectId Int?
+  date      DateTime         @db.Date
+  status    AttendanceStatus
+  reason    String?
+
+  student Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subject Subject? @relation(fields: [subjectId], references: [id])
+
+  @@unique([studentId, subjectId, date])
+  @@index([date])
+}
+
+model Exam {
+  id               Int       @id @default(autoincrement())
+  schoolId         Int
+  label            String
+  center           String?
+  startDate        DateTime? @db.Date
+  endDate          DateTime? @db.Date
+  resultsPublished Boolean   @default(false)
+  isActive         Boolean   @default(true)
+
+  school School      @relation(fields: [schoolId], references: [id])
+  papers ExamPaper[]
+
+  @@index([schoolId])
+}
+
+model ExamPaper {
+  id        Int       @id @default(autoincrement())
+  examId    Int
+  subjectId Int?
+  label     String
+  date      DateTime? @db.Date
+  startTime String?
+  endTime   String?
+  maxMarks  Int       @default(100)
+
+  exam    Exam         @relation(fields: [examId], references: [id], onDelete: Cascade)
+  subject Subject?     @relation(fields: [subjectId], references: [id])
+  results ExamResult[]
+
+  @@index([examId])
+}
+
+model ExamResult {
+  id        Int     @id @default(autoincrement())
+  paperId   Int
+  studentId Int
+  marks     Decimal @db.Decimal(6, 2)
+  remark    String?
+
+  paper   ExamPaper @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  student Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([paperId, studentId])
+}
+
+model Homework {
+  id          Int       @id @default(autoincrement())
+  subjectId   Int
+  title       String
+  description String?
+  dueDate     DateTime? @db.Date
+  // Optional attached file, stored privately (see src/lib/files.ts).
+  fileName    String?
+  storedPath  String?
+  mimeType    String?
+  size        Int?
+  createdById String?
+  createdAt   DateTime  @default(now())
+
+  subject     Subject              @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  submissions HomeworkSubmission[]
+
+  @@index([subjectId])
+}
+
+model HomeworkSubmission {
+  id          Int       @id @default(autoincrement())
+  homeworkId  Int
+  studentId   Int
+  text        String?
+  fileName    String?
+  storedPath  String?
+  mimeType    String?
+  size        Int?
+  submittedAt DateTime  @default(now())
+  mark        String?
+  feedback    String?
+  reviewedAt  DateTime?
+
+  homework Homework @relation(fields: [homeworkId], references: [id], onDelete: Cascade)
+  student  Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([homeworkId, studentId])
+  @@index([studentId])
+}
+
+model StudyMaterial {
+  id          Int      @id @default(autoincrement())
+  subjectId   Int
+  title       String
+  description String?
+  url         String?
+  fileName    String?
+  storedPath  String?
+  mimeType    String?
+  size        Int?
+  createdById String?
+  createdAt   DateTime @default(now())
+
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@index([subjectId])
+}
+
+model Notice {
+  id        Int      @id @default(autoincrement())
+  schoolId  Int
+  title     String
+  body      String
+  audience  String   @default("all") // all | students | parents | staff
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  school School @relation(fields: [schoolId], references: [id])
+
+  @@index([schoolId])
+}
+
+model Event {
+  id       Int      @id @default(autoincrement())
+  schoolId Int
+  title    String
+  body     String?
+  date     DateTime @db.Date
+
+  school School @relation(fields: [schoolId], references: [id])
+
+  @@index([schoolId])
+}
+
+model Inquiry {
+  id        Int           @id @default(autoincrement())
+  schoolId  Int
+  name      String
+  email     String
+  phone     String?
+  topic     String?
+  message   String
+  note      String?
+  status    InquiryStatus @default(NEW)
+  createdAt DateTime      @default(now())
+
+  school School @relation(fields: [schoolId], references: [id])
+
+  @@index([schoolId, status])
+}
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  detail    String?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([createdAt])
+}
+
+// Stripe and PayPal connection for one school, entered by an admin in the portal.
+// Secret values are stored encrypted (see src/lib/secrets.ts); the "hint" columns hold only
+// the last four characters so the screen can show which key is saved.
+model PaymentSetting {
+  schoolId          Int      @id
+  stripeEnabled     Boolean  @default(false)
+  stripeSecretEnc   String?
+  stripeSecretHint  String?
+  stripeWebhookEnc  String?
+  stripeWebhookHint String?
+  paypalEnabled     Boolean  @default(false)
+  paypalEnv         String   @default("sandbox")
+  paypalClientId    String?
+  paypalSecretEnc   String?
+  paypalSecretHint  String?
+  updatedAt         DateTime @updatedAt
+  updatedById       String?
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+}
