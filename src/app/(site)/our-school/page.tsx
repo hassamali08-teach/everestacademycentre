@@ -10,7 +10,7 @@ import { courses } from "@/lib/courses";
 
 export const metadata: Metadata = {
   title: "Our School",
-  description: "Everest Academy Centre is a Ministry-inspected private online high school offering OSSD courses for Grades 9–12.",
+  description: "Everest Academy Centre (Victoria Group Canada) is a Ministry-inspected private high school offering OSSD courses for Grades 9–12, with Online and Classroom learning options.",
 };
 
 const approach = [
@@ -28,11 +28,11 @@ export default function OurSchool() {
         eyebrow="Our school"
         title="A flexible, student-centred path"
         accent="to the Ontario diploma."
-        lead="Everest Academy Centre is a Ministry-inspected private online high school offering Ontario Secondary School Diploma courses for Grades 9–12."
+        lead="Everest Academy Centre (Victoria Group Canada) is a Ministry-inspected private high school offering Ontario Secondary School Diploma courses for Grades 9–12, with Online and Classroom learning options."
         image="/images/students-library.webp"
         crumbs={[{ label: "Our School" }]}
         pointsTitle="Everest at a glance"
-        points={["Ministry-inspected private school", "OSSD credit courses, Grades 9–12", "Certified Ontario teachers", "100% online, start anytime"]}
+        points={["Ministry-inspected private school", "OSSD credit courses, Grades 9–12", "Certified Ontario teachers", "Online and Classroom learning"]}
       >
         <Link href="/courses" className="btn-primary">
           Browse courses <ArrowRight className="size-4" />
@@ -66,12 +66,12 @@ export default function OurSchool() {
           </Chip>
         </Reveal>
         <div className="order-1 lg:order-2">
-          <SectionHead eyebrow="About Everest Academy Centre" title="Academic excellence, personal growth," accent="global readiness." />
+          <SectionHead eyebrow="About Everest Academy Centre (Victoria Group Canada)" title="Academic excellence, personal growth," accent="global readiness." />
           <Reveal delay={0.1}>
             <div className="prose-body mt-6 text-[1.05rem]">
               <p>We are dedicated to providing a flexible, student-centered learning experience that supports academic excellence, personal growth, and global readiness.</p>
               <p>
-                At Everest Academy Centre, we are committed to building a strong academic and emotional foundation that empowers students to pursue their post-secondary goals with confidence. Our courses encourage curiosity, critical
+                At Everest Academy Centre (Victoria Group Canada), we are committed to building a strong academic and emotional foundation that empowers students to pursue their post-secondary goals with confidence. Our courses encourage curiosity, critical
                 thinking, and cross-cultural understanding, preparing students not only for academic success but also for meaningful, balanced, and fulfilling lives.
               </p>
             </div>

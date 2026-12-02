@@ -4,6 +4,6 @@ import type { MetadataRoute } from "next";
 export default function robots(): MetadataRoute.Robots {
   const live = process.env.SITE_URL === "https://everestacademycentre.com";
   return live
-    ? { rules: { userAgent: "*", allow: "/" }, sitemap: "https://everestacademycentre.com/sitemap.xml" }
+    ? { rules: { userAgent: "*", allow: "/", disallow: ["/login", "/forgot", "/reset", "/portal", "/pay", "/print", "/api"] }, sitemap: "https://everestacademycentre.com/sitemap.xml" }
     : { rules: { userAgent: "*", disallow: "/" } };
 }

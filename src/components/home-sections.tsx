@@ -66,7 +66,7 @@ export function GradeCards({ grades }: { grades: Grade[] }) {
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.8, delay: i * 0.09, ease: [0.21, 0.6, 0.22, 1] }}
         >
-          <Link href={`/courses?grade=${g.key}`} className="group relative block aspect-[3/4] overflow-hidden rounded-3xl bg-navy-900 text-white shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-lift">
+          <Link href={`/courses#${g.key === "esl" ? "esl" : `grade-${g.key}`}`} className="group relative block aspect-[3/4] overflow-hidden rounded-3xl bg-navy-900 text-white shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-lift">
             <Image src={g.image} alt="" fill sizes="(min-width:1024px) 230px, (min-width:640px) 33vw, 72vw" className="object-cover transition duration-[1400ms] group-hover:scale-110" />
             <span className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/45 to-transparent" />
             <span className="absolute inset-x-5 bottom-5">

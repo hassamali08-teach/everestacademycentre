@@ -63,8 +63,8 @@ export function EnrollmentTabs({ options }: { options: EnrollmentOption[] }) {
                 ))}
               </ul>
             )}
-            <Link href="/register" className="btn-primary mt-8">
-              Apply online <ArrowRight className="size-4" />
+            <Link href="/contact" className="btn-primary mt-8">
+              Contact admissions <ArrowRight className="size-4" />
             </Link>
           </div>
           <div className="grid content-start gap-4 bg-cream p-7 sm:p-10">

@@ -1,3 +1,4 @@
+import { site } from "./site";
 import "server-only";
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { headers } from "next/headers";
@@ -28,6 +29,8 @@ export const stripeMode = (secret: string): "test" | "live" => (/^(sk|rk)_live_/
 
 /** The payment gateways that are connected and switched on for a school. */
 export async function getGateways(schoolId: number): Promise<Gateways> {
+  // The school has asked for no online payments at all: every pay page shows the office contact details instead.
+  if (!site.features.onlinePayments) return { stripe: null, paypal: null };
   const s = await db.paymentSetting.findUnique({ where: { schoolId } });
   let stripe: StripeConfig | null = null;
   let paypal: PaypalConfig | null = null;

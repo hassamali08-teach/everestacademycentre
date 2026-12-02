@@ -6,7 +6,7 @@ import { Chip, ToastChip } from "@/components/illustrations";
 import { Reveal } from "@/components/reveal";
 import { CtaBand, PageHero, SectionHead } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Alumni", description: "Everest Academy Centre supports students in pursuing post-secondary studies at universities and colleges worldwide." };
+export const metadata: Metadata = { title: "Alumni", description: "Everest Academy Centre (Victoria Group Canada) supports students in pursuing post-secondary studies at universities and colleges worldwide." };
 
 const areas = [
   { icon: Atom, label: "Science" },
@@ -37,7 +37,7 @@ export default function Alumni() {
         pointsTitle="Where it leads"
         points={["Ontario Secondary School Diploma", "Grades sent to OUAC and OCAS on request", "Recognized by universities globally"]}
       >
-        <Link href="/courses?grade=12" className="btn-primary">
+        <Link href="/courses#grade-12" className="btn-primary">
           See Grade 12 courses <ArrowRight className="size-4" />
         </Link>
       </PageHero>

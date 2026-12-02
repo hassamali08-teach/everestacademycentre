@@ -110,28 +110,15 @@ export function SectionHead({ eyebrow, title, accent, lead, center, light, child
 
 export function CourseCard({ course, priority }: { course: Course; priority?: boolean }) {
   return (
-    <Link href={`/courses/${course.slug}`} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white p-2 transition duration-500 hover:-translate-y-1.5 hover:shadow-chip">
+    <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white p-2">
       <div className="relative aspect-[16/11] overflow-hidden rounded-2xl">
-        <Image src={course.image} alt="" fill priority={priority} sizes="(min-width:1280px) 290px, (min-width:640px) 45vw, 92vw" className="object-cover transition duration-[1200ms] ease-out group-hover:scale-110" />
-        <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[0.7rem] font-semibold text-navy-900 backdrop-blur">{course.grade}</span>
+        <Image src={course.image} alt="" fill priority={priority} sizes="(min-width:1280px) 290px, (min-width:640px) 45vw, 92vw" className="object-cover" />
       </div>
       <div className="flex flex-1 flex-col px-3 pb-3 pt-4">
-        <p className="flex items-center justify-between gap-2 text-[0.75rem]">
-          <span className="font-bold tracking-wide text-sky-600">{course.code}</span>
-          <span className="truncate text-muted">{course.courseType.replace(" Preparation", "")}</span>
-        </p>
+        <p className="text-[0.75rem] font-bold tracking-wide text-sky-600">{course.code}</p>
         <h3 className="mt-1.5 text-[1.08rem] font-semibold leading-snug tracking-tight text-navy-900">{course.title}</h3>
-        <p className="mt-1 truncate text-[0.8rem] text-muted">{course.discipline}</p>
-        <div className="mt-auto flex items-center justify-between pt-5">
-          <p className="text-sm text-muted">
-            <span className="text-lg font-semibold text-navy-900">{money(course.price)}</span> / credit
-          </p>
-          <span className="grid size-9 place-items-center rounded-full bg-ice text-navy-900 transition duration-500 group-hover:bg-navy-900 group-hover:text-white">
-            <ArrowRight className="size-4 transition duration-500 group-hover:-rotate-45" />
-          </span>
-        </div>
       </div>
-    </Link>
+    </div>
   );
 }
 
@@ -197,11 +184,11 @@ export function CtaBand() {
               <h2 className="h-section max-w-xl text-white">
                 Your Ontario diploma is closer <span className="accent">than you think.</span>
               </h2>
-              <p className="mt-4 max-w-lg text-white/70">Enrol today, learn at your own pace, and finish a credit in as little as four weeks with a certified Ontario teacher beside you.</p>
+              <p className="mt-4 max-w-lg text-white/70">For admission requirements, course selection, schedules and next steps, please contact our admissions team.</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link href="/register" className="btn bg-white text-navy-900 hover:-translate-y-0.5 hover:shadow-lift">
-                Register now <ArrowRight className="size-4" />
+              <Link href="/contact" className="btn bg-white text-navy-900 hover:-translate-y-0.5 hover:shadow-lift">
+                Contact us <ArrowRight className="size-4" />
               </Link>
               <Link href="/courses" className="btn-ghost-light">
                 Browse courses

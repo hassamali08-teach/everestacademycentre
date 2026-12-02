@@ -2,17 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, GraduationCap, Laptop, PlayCircle } from "lucide-react";
 import { Counter } from "@/components/fx";
-import { FaqList } from "@/components/faq-list";
 import { GradeCards, SubjectTicker, WhyHeading } from "@/components/home-sections";
-import { ActivityFeed, Chip, HubDiagram, OrbitDiagram, PortalPreview, ProgressChip, ToastChip } from "@/components/illustrations";
+import { ActivityFeed, Chip, HubDiagram, OrbitDiagram, ProgressChip, ToastChip } from "@/components/illustrations";
 import { Reveal } from "@/components/reveal";
 import { CourseCard, CtaBand, FeatureCards, SectionHead, SplitSection } from "@/components/ui";
 import { byGrade, courses, featured, grades } from "@/lib/courses";
 
 const steps = [
-  { icon: Laptop, title: "Getting started", text: "Once registered, you receive 24/7 access to your courses for up to four months. Login details arrive by email and work on any device." },
-  { icon: PlayCircle, title: "Lessons & learning", text: "Pre-recorded video lessons with teacher narration, interactive quizzes and practice checks. Pause, review and revisit whenever you need." },
-  { icon: BadgeCheck, title: "Evaluations", text: "Submit assignments and unit evaluations online. Teachers return feedback and grades through the platform to keep you improving." },
+  { icon: Laptop, title: "Getting started", text: "Our admissions team helps you choose the right program and courses, and explains schedules and next steps." },
+  { icon: PlayCircle, title: "Lessons & learning", text: "Online and Classroom learning options, with lessons, practice and guidance from certified teachers." },
+  { icon: BadgeCheck, title: "Evaluations", text: "Assignments and unit evaluations are assessed by your teachers, who return feedback and grades to keep you improving." },
 ];
 
 const gradeImages: Record<string, string> = { "9": "/courses/ENL1W.webp", "10": "/courses/MPM2D.webp", "11": "/courses/SCH3U.webp", "12": "/courses/ENG4U.webp", esl: "/courses/ESLBO.webp" };
@@ -37,12 +36,12 @@ export default function Home() {
             </Reveal>
             <Reveal delay={0.08}>
               <h1 className="h-display mt-6 text-navy-900 lg:!text-[4.2rem]">
-                Earn your Ontario diploma, <span className="accent">at the pace of your life.</span>
+                Earn your Ontario diploma, <span className="accent">Online and in the Classroom.</span>
               </h1>
             </Reveal>
             <Reveal delay={0.16}>
               <p className="lead mt-6 max-w-lg">
-                Everest Academy Centre is an accredited online high school. Earn OSSD credits through flexible, fully supported courses and complete a course in as little as four weeks.
+                Everest Academy Centre (Victoria Group Canada) offers high school programs for Grades 9–12, with Online and Classroom learning options and the support of certified teachers.
               </p>
             </Reveal>
             <Reveal delay={0.24}>
@@ -50,8 +49,8 @@ export default function Home() {
                 <Link href="/courses" className="btn-primary !px-7 !py-3.5">
                   Browse {courses.length} courses <ArrowRight className="size-4" />
                 </Link>
-                <Link href="/admissions" className="btn-ghost !px-7 !py-3.5">
-                  How admissions work
+                <Link href="/contact" className="btn-ghost !px-7 !py-3.5">
+                  Contact us
                 </Link>
               </div>
             </Reveal>
@@ -67,7 +66,7 @@ export default function Home() {
                 <p className="text-sm leading-snug text-muted">
                   <span className="font-semibold text-navy-900">Taught by certified teachers</span>
                   <br />
-                  Courses from $600 per credit, billed in CAD
+                  Grades 9–12 and ESL · Online and Classroom
                 </p>
               </div>
             </Reveal>
@@ -128,7 +127,7 @@ export default function Home() {
               </div>
               <div className="p-6 sm:p-8">
                 <h3 className="text-lg font-semibold tracking-tight text-navy-900">Real teachers, real feedback</h3>
-                <p className="mt-2 leading-relaxed text-muted">Asynchronous lessons with synchronous support: guidance, feedback and grades from certified Ontario teachers.</p>
+                <p className="mt-2 leading-relaxed text-muted">Guidance, feedback and grades from certified Ontario teachers.</p>
               </div>
             </article>
           </Reveal>
@@ -138,8 +137,8 @@ export default function Home() {
                 <OrbitDiagram labels={["ENG4U", "MHF4U", "SCH4U", "SBI4U", "SPH4U", "MCV4U", "ICS4U", "ESL"]} />
               </div>
               <div className="p-6 sm:p-8">
-                <h3 className="text-lg font-semibold tracking-tight text-navy-900">Learn from anywhere</h3>
-                <p className="mt-2 leading-relaxed text-muted">International students can earn a Canadian diploma fully online, without a study permit.</p>
+                <h3 className="text-lg font-semibold tracking-tight text-navy-900">Online and Classroom</h3>
+                <p className="mt-2 leading-relaxed text-muted">Learning options for local and international students, subject to program availability.</p>
               </div>
             </article>
           </Reveal>
@@ -151,7 +150,7 @@ export default function Home() {
               <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/50 to-navy-950/20" />
               <div className="relative flex flex-wrap items-start justify-between gap-4 p-7 sm:p-9">
                 <h3 className="max-w-sm text-3xl font-semibold leading-tight tracking-tight">
-                  Finish a credit fast. <span className="accent">Or take your time.</span>
+                  One school, <span className="accent">every high school grade.</span>
                 </h3>
                 <Link href="/courses" className="btn bg-white !py-2.5 text-navy-900 hover:shadow-lift">
                   See courses <ArrowRight className="size-4" />
@@ -159,10 +158,10 @@ export default function Home() {
               </div>
               <dl className="relative grid grid-cols-2 gap-px border-t border-white/15 bg-white/15 sm:grid-cols-4">
                 {[
-                  { to: 4, suffix: " wks", label: "Fast-track per course" },
-                  { to: 6, suffix: " mo", label: "Regular pace, at most" },
+                  { to: 4, suffix: "", label: "High school grades, 9 to 12" },
                   { to: courses.length, suffix: "", label: "OSSD credit courses" },
-                  { to: 24, suffix: "/7", label: "Access on any device" },
+                  { to: 4, suffix: "", label: "ESL levels" },
+                  { to: 2, suffix: "", label: "Ways to learn: Online and Classroom" },
                 ].map((s) => (
                   <div key={s.label} className="bg-navy-950/70 p-5 backdrop-blur">
                     <dd className="text-3xl font-semibold tracking-tight">
@@ -173,19 +172,6 @@ export default function Home() {
                 ))}
               </dl>
             </article>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ───────── Portal ───────── */}
-      <section className="relative overflow-hidden bg-navy-950 py-20 text-white sm:py-28">
-        <div className="absolute left-1/2 top-0 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-navy-700/50 blur-[120px]" aria-hidden />
-        <div className="container-x relative">
-          <SectionHead center light eyebrow="Your school portal" title="Courses, grades and fees," accent="in one login." lead="Students, parents and teachers each get their own view: courses, timetable, results and invoices in one place." />
-          <Reveal delay={0.15}>
-            <div className="mt-14 rounded-[2rem] bg-sand p-5 pb-12 pt-10 sm:p-12 sm:pb-16">
-              <PortalPreview />
-            </div>
           </Reveal>
         </div>
       </section>
@@ -227,17 +213,17 @@ export default function Home() {
               <div>
                 <p className="eyebrow !text-gold-400">International students</p>
                 <h2 className="h-section mt-3 text-white">
-                  Canada’s online <span className="accent">international school.</span>
+                  A Canadian diploma <span className="accent">for international students.</span>
                 </h2>
                 <p className="mt-5 max-w-md text-lg leading-relaxed text-white/70">
-                  Earn your Ontario Secondary School Diploma from anywhere in the world. Our flexible online programs provide the knowledge, skills and support students need to prepare for university and beyond.
+                  Work toward your Ontario Secondary School Diploma with Online and Classroom learning options. Our programs provide the knowledge, skills and support students need to prepare for university and beyond.
                 </p>
                 <Link href="/enrollment-options" className="btn mt-8 bg-white text-navy-900 hover:shadow-lift">
                   See enrollment options <ArrowRight className="size-4" />
                 </Link>
               </div>
               <ul className="space-y-3 self-end lg:justify-self-end">
-                {["Take Canadian high school courses fully online, without a study permit.", "Earn credits toward the Ontario Secondary School Diploma.", "Graduate with a Canadian diploma recognized by universities globally."].map((t) => (
+                {["Take Canadian high school courses with Online and Classroom learning options.", "Earn credits toward the Ontario Secondary School Diploma.", "Graduate with a Canadian diploma recognized by universities globally."].map((t) => (
                   <li key={t} className="flex max-w-sm gap-3 rounded-2xl border border-white/15 bg-white/10 p-4 text-[0.95rem] backdrop-blur">
                     <BadgeCheck className="mt-0.5 size-5 shrink-0 text-gold-400" /> {t}
                   </li>
@@ -252,40 +238,23 @@ export default function Home() {
       <SplitSection
         tone="cream"
         eyebrow="How it works"
-        title="Self-paced, accredited,"
-        accent="and entirely online."
+        title="Flexible, supported,"
+        accent="Online and Classroom."
         lead="Our programs follow the Ontario curriculum and are recognized by universities and colleges in Canada and abroad."
         image="/images/home-study.webp"
         badge={
           <span className="flex items-center gap-2">
-            <span className="size-2 animate-pulse rounded-full bg-emerald-500" /> Learning from home, on your own schedule
+            <span className="size-2 animate-pulse rounded-full bg-emerald-500" /> Online and Classroom learning options
           </span>
         }
       >
         <FeatureCards items={steps} />
         <Reveal delay={0.2}>
           <Link href="/admissions" className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy-900">
-            Read the admissions guide <ArrowRight className="size-4 transition group-hover:translate-x-1" />
+            High school programs <ArrowRight className="size-4 transition group-hover:translate-x-1" />
           </Link>
         </Reveal>
       </SplitSection>
-
-      {/* ───────── FAQ ───────── */}
-      <section className="bg-white py-20 sm:py-28">
-        <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHead eyebrow="Questions" title="Answers before" accent="you enrol." lead="The things students and parents ask us most often." />
-            <Reveal delay={0.1}>
-              <Link href="/faq" className="btn-ghost mt-7">
-                Read all FAQs
-              </Link>
-            </Reveal>
-          </div>
-          <Reveal delay={0.1}>
-            <FaqList limit={6} />
-          </Reveal>
-        </div>
-      </section>
 
       <CtaBand />
     </>

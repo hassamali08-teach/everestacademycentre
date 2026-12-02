@@ -118,7 +118,7 @@ async function PayCard({ params, searchParams }: PageProps<"/pay/[token]">) {
           </ActionForm>
         ) : (
           <div className="text-sm text-muted">
-            <p className="font-semibold text-navy-900">Online payment is not available yet</p>
+            <p className="font-semibold text-navy-900">This invoice is paid through the school office</p>
             <p className="mt-1">
               Please contact the school office to pay this invoice: <a href={site.phoneHref} className="font-semibold text-sky-600 hover:underline">{site.phone}</a>.
             </p>

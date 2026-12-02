@@ -89,7 +89,7 @@ export function notifyInvoiceIssued(invoiceId: number) {
         to,
         kind: "invoice-issued",
         subject: `Invoice ${inv.number} from ${inv.student.school.name}: ${money(due)}`,
-        message: { heading: `New invoice for ${inv.student.name}`, lines: [`${inv.student.school.name} has issued an invoice. You can view it and pay online with the button below.`], details: [["Invoice", inv.number], ["For", inv.label], ["Amount", `${money(due)} CAD`], ...(inv.dueDate ? ([["Due", day(inv.dueDate)]] as [string, string][]) : [])], button: { label: "View and pay invoice", url: link } },
+        message: { heading: `New invoice for ${inv.student.name}`, lines: [`${inv.student.school.name} has issued an invoice. You can view it with the button below. To pay, please contact the school office.`], details: [["Invoice", inv.number], ["For", inv.label], ["Amount", `${money(due)} CAD`], ...(inv.dueDate ? ([["Due", day(inv.dueDate)]] as [string, string][]) : [])], button: { label: "View invoice", url: link } },
       });
     }
   });

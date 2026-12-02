@@ -4,9 +4,9 @@ import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/lib/site";
 
 const cols = [
-  { title: "School", links: [["Our School", "/our-school"], ["Faculty & Staff", "/faculty-and-staff"], ["Alumni", "/alumni"], ["Blog", "/blog"], ["Contact", "/contact"]] },
-  { title: "Admissions", links: [["How it works", "/admissions"], ["Enrollment options", "/enrollment-options"], ["Register", "/register"], ["Portal login", "/login"], ["FAQ", "/faq"]] },
-  { title: "Courses", links: [["Grade 9", "/courses?grade=9"], ["Grade 10", "/courses?grade=10"], ["Grade 11", "/courses?grade=11"], ["Grade 12", "/courses?grade=12"], ["ESL", "/courses?grade=esl"]] },
+  { title: "School", links: [["Our School", "/our-school"], ["Faculty & Staff", "/faculty-and-staff"], ["Alumni", "/alumni"], ["Contact", "/contact"]] },
+  { title: "Admissions", links: [["High school programs", "/admissions"], ["Enrollment options", "/enrollment-options"], ["Tuition fees", "/tuition-fees"], ["Contact admissions", "/contact#details"]] },
+  { title: "Courses", links: [["Grade 9", "/courses#grade-9"], ["Grade 10", "/courses#grade-10"], ["Grade 11", "/courses#grade-11"], ["Grade 12", "/courses#grade-12"], ["ESL", "/courses#esl"]] },
 ];
 
 export function Footer({ year }: { year: number }) {
@@ -21,7 +21,10 @@ export function Footer({ year }: { year: number }) {
             <div>
               <Link href="/" className="flex items-center gap-3">
                 <Image src="/brand/logo.png" alt="" width={52} height={52} className="size-[52px]" />
-                <span className="text-xl font-semibold tracking-tight">Everest Academy Centre</span>
+                <span className="leading-tight">
+                  <span className="block text-xl font-semibold tracking-tight">Everest Academy Centre</span>
+                  <span className="block text-sm text-white/60">(Victoria Group Canada)</span>
+                </span>
               </Link>
               <p className="mt-5 max-w-sm leading-relaxed text-white/60">{site.tagline}</p>
               <ul className="mt-7 space-y-2.5 text-sm text-white/75">
@@ -35,8 +38,12 @@ export function Footer({ year }: { year: number }) {
                     <Mail className="size-4 text-gold-400" /> {site.email}
                   </a>
                 </li>
-                <li className="flex items-center gap-3">
-                  <MapPin className="size-4 text-gold-400" /> {site.location}
+                <li className="flex items-start gap-3">
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-gold-400" />
+                  <span>
+                    {site.address}
+                    <span className="block text-white/50">Appointment only</span>
+                  </span>
                 </li>
               </ul>
             </div>
@@ -59,8 +66,8 @@ export function Footer({ year }: { year: number }) {
             </div>
           </div>
           <div className="mt-14 flex flex-col gap-2 border-t border-white/10 pt-6 text-sm text-white/45 sm:flex-row sm:items-center sm:justify-between">
-            <p>© {year} Everest Academy Centre. All rights reserved.</p>
-            <p>Ontario Secondary School Diploma (OSSD) credit courses</p>
+            <p>© {year} {site.name}. All rights reserved.</p>
+            <p>High school programs for Grades 9–12 · Online and Classroom</p>
           </div>
         </div>
       </div>

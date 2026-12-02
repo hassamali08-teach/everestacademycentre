@@ -5,7 +5,7 @@ import { Reveal } from "@/components/reveal";
 import { CtaBand, FeatureCards, PageHero, SectionHead } from "@/components/ui";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Faculty and Staff", description: "Meet the principal and teachers of Everest Academy Centre." };
+export const metadata: Metadata = { title: "Faculty and Staff", description: "Meet the principal and teachers of Everest Academy Centre (Victoria Group Canada)." };
 
 const teachers = [
   { name: "Taylor Cavers", role: "Senior Mathematics and Science Teacher", creds: "B.Sc., B.Mus., M.Sc., Ph.D. in Particle Physics (ABD)", img: "/people/taylor-cavers.webp", tags: ["Mathematics", "Science"] },
@@ -14,7 +14,7 @@ const teachers = [
 ];
 
 const how = [
-  { icon: Video, title: "Structured online delivery", text: "OSSD courses are delivered online through a structured asynchronous model with synchronous teacher support, ensuring purposeful instruction and clear guidance toward each student’s learning goals." },
+  { icon: Video, title: "Structured delivery", text: "OSSD courses are delivered through Online and Classroom learning with teacher support, ensuring purposeful instruction and clear guidance toward each student’s learning goals." },
   { icon: MessagesSquare, title: "Open communication", text: "We prioritize open communication with students and parents through virtual conferences, feedback sessions, and regular updates." },
   { icon: PenLine, title: "Your own academic voice", text: "Our educators help students develop their unique academic voice in writing and presentations, emphasizing integrity, originality, and respect for the ideas of others." },
   { icon: Scale, title: "Fairness, respect, encouragement", text: "Teachers uphold professionalism and integrity while creating a learning environment built on fairness, respect, and encouragement." },
@@ -80,7 +80,7 @@ export default function Faculty() {
               <Quote className="size-9 text-gold-500" />
               <p className="eyebrow mt-5">Meet our Principal</p>
               <blockquote className="mt-4 text-2xl font-semibold leading-snug tracking-tight text-navy-900 sm:text-[1.9rem]">
-                Welcome to Everest Academy Centre, a place where learning goes beyond textbooks <span className="accent">to shape future leaders, innovators, and thinkers.</span>
+                Welcome to Everest Academy Centre (Victoria Group Canada), a place where learning goes beyond textbooks <span className="accent">to shape future leaders, innovators, and thinkers.</span>
               </blockquote>
               <div className="prose-body mt-6">
                 <p>
@@ -90,7 +90,7 @@ export default function Faculty() {
                 <p>We are excited to have you join our growing community and look forward to celebrating your achievements ahead.</p>
               </div>
               <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-                <span className="font-semibold text-navy-900">Principal, Everest Academy Centre</span>
+                <span className="font-semibold text-navy-900">Principal, Everest Academy Centre (Victoria Group Canada)</span>
                 <a href={`mailto:${site.email}`} className="btn-ghost">
                   <Mail className="size-4" /> Email the Principal
                 </a>

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ChevronDown, LogIn, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { nav, site } from "@/lib/site";
 
 export function Header() {
@@ -39,8 +39,8 @@ export function Header() {
         <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
           <Image src="/brand/logo.png" alt="" width={40} height={40} priority className="size-10" />
           <span className="leading-none">
-            <span className="block text-[1.02rem] font-semibold tracking-tight text-navy-900">Everest Academy</span>
-            <span className="mt-1 block text-[0.6rem] font-semibold uppercase tracking-[0.3em] text-sky-600">Centre</span>
+            <span className="block text-[1.02rem] font-semibold tracking-tight text-navy-900">Everest Academy Centre</span>
+            <span className="mt-1 block text-[0.58rem] font-semibold uppercase tracking-[0.22em] text-sky-600">Victoria Group Canada</span>
           </span>
         </Link>
 
@@ -72,11 +72,8 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1.5">
-          <Link href="/login" className="hidden items-center gap-1.5 rounded-full px-3.5 py-2 text-[0.9rem] font-medium text-ink/75 transition hover:text-navy-900 md:flex">
-            <LogIn className="size-4" /> Login
-          </Link>
-          <Link href="/register" className="btn-primary hidden !px-5 !py-2.5 sm:inline-flex">
-            Register now
+          <Link href="/contact" className="btn-primary hidden !px-5 !py-2.5 sm:inline-flex">
+            Contact us
           </Link>
           <button type="button" className="grid size-10 place-items-center rounded-full border border-line bg-white lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -109,11 +106,8 @@ export function Header() {
                 )}
               </div>
             ))}
-            <Link href="/register" onClick={() => setOpen(false)} className="btn-primary mt-5 w-full">
-              Register now <ArrowRight className="size-4" />
-            </Link>
-            <Link href="/login" onClick={() => setOpen(false)} className="btn-ghost mt-2.5 w-full">
-              <LogIn className="size-4" /> Portal login
+            <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary mt-5 w-full">
+              Contact us <ArrowRight className="size-4" />
             </Link>
             <a href={site.phoneHref} className="mt-4 block text-center text-sm text-muted">
               {site.phone}

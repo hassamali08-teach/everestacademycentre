@@ -11,7 +11,7 @@ const live = process.env.SITE_URL === "https://everestacademycentre.com";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL ?? "https://everestacademycentre.com"),
   robots: live ? undefined : { index: false, follow: false },
-  title: { default: `${site.name} | Ontario Online High School (OSSD)`, template: `%s | ${site.name}` },
+  title: { default: `${site.name} | Ontario High School Programs (OSSD)`, template: `%s | ${site.name}` },
   description: site.description,
   openGraph: { title: site.name, description: site.description, type: "website", locale: "en_CA", images: ["/images/study-group.webp"] },
 };

@@ -1,60 +1,56 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Suspense } from "react";
-import { ArrowRight } from "lucide-react";
-import { CourseExplorer } from "@/components/course-explorer";
 import { Reveal } from "@/components/reveal";
-import { CourseCard, CtaBand, PageHero, SectionHead } from "@/components/ui";
-import { courses, fees, money } from "@/lib/courses";
+import { CourseCard, CtaBand, PageHero } from "@/components/ui";
+import { byGrade, courses, grades } from "@/lib/courses";
 
-export const metadata: Metadata = { title: "Courses", description: "Browse Ontario OSSD credit courses for Grades 9–12 and ESL at Everest Academy Centre." };
+export const metadata: Metadata = { title: "Courses", description: "The course catalogue of Everest Academy Centre (Victoria Group Canada): Ontario high school courses for Grades 9, 10, 11 and 12, and ESL." };
 
+const anchor = (key: string) => (key === "esl" ? "esl" : `grade-${key}`);
+
+/** An information-only catalogue: course names and images, grouped by grade. Nothing here can be bought or clicked through. */
 export default function CoursesPage() {
   return (
     <>
       <PageHero
         eyebrow="Course catalogue"
-        title="Ontario credit courses"
+        title="High school courses"
         accent="for every pathway."
-        lead={`${courses.length} OSSD courses across Grades 9–12 and ESL. Each is self-paced, taught by a certified teacher and worth one credit.`}
+        lead={`${courses.length} courses across Grades 9–12 and ESL, with Online and Classroom learning options. For course selection and schedules, please contact our admissions team.`}
         crumbs={[{ label: "Courses" }]}
-      />
-      <section className="container-x -mt-6 pb-16 sm:-mt-12 sm:pb-20">
-        <Suspense
-          fallback={
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {courses.slice(0, 12).map((c) => (
-                <CourseCard key={c.code} course={c} />
-              ))}
-            </div>
-          }
-        >
-          <CourseExplorer courses={courses} />
-        </Suspense>
-      </section>
+      >
+        {grades.map((g) => (
+          <a key={g.key} href={`#${anchor(g.key)}`} className="rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-navy-900 transition hover:border-navy-900/40">
+            {g.label}
+          </a>
+        ))}
+      </PageHero>
 
-      <section className="bg-sand py-20">
-        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-          <div>
-            <SectionHead eyebrow="Registration & admission fees" title="Fees" accent="at a glance." lead="Course tuition is listed on each course. These are the registration and admission fees." />
-            <Reveal delay={0.1}>
-              <Link href="/register" className="btn-primary mt-7">
-                Apply online <ArrowRight className="size-4" />
-              </Link>
-            </Reveal>
-          </div>
-          <ul className="space-y-3">
-            {fees.map((f, i) => (
-              <Reveal key={f.id} delay={i * 0.07}>
-                <li className="flex items-center justify-between gap-5 rounded-3xl border border-line bg-white p-6 transition duration-300 hover:shadow-chip">
-                  <span className="font-medium text-ink">{f.name}</span>
-                  <span className="shrink-0 text-3xl font-semibold tracking-tight text-navy-900">{money(f.price)}</span>
-                </li>
+      {grades.map((g, i) => {
+        const list = byGrade(g.key);
+        return (
+          <section key={g.key} id={anchor(g.key)} className={`scroll-mt-24 py-14 sm:py-20 ${i % 2 ? "bg-white" : ""}`}>
+            <div className="container-x">
+              <Reveal>
+                <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+                  <h2 className="h-section text-navy-900">
+                    {g.key === "esl" ? "English as a" : "Grade"} <span className="accent">{g.key === "esl" ? "Second Language." : `${g.key}.`}</span>
+                  </h2>
+                  <p className="text-sm text-muted">
+                    {list.length} course{list.length === 1 ? "" : "s"}
+                  </p>
+                </div>
               </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
+              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {list.map((c, n) => (
+                  <Reveal key={c.code} delay={(n % 4) * 0.05}>
+                    <CourseCard course={c} priority={i === 0 && n < 4} />
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      })}
       <CtaBand />
     </>
   );

@@ -112,7 +112,7 @@ export default async function InvoicePage({ params }: PageProps<"/portal/invoice
               <div className="space-y-3 p-5 text-sm">
                 <p className="text-muted">
                   {mode.stripe === "off" && mode.paypal === "off"
-                    ? "Stripe and PayPal are not connected yet, so the pay page only shows the office contact details. An administrator can connect them under Payment settings."
+                    ? "Online payment is switched off for this site, so the pay page shows the invoice and the office contact details only."
                     : `Connected: ${[mode.stripe !== "off" ? `Stripe (${mode.stripe})` : null, mode.paypal !== "off" ? `PayPal (${mode.paypal})` : null].filter(Boolean).join(" and ")}.`}
                 </p>
                 {inv.payToken ? (
